@@ -1,0 +1,32 @@
+{
+    "allow": [
+        "unwired_export",
+        "unused_needs",
+        "unused_fails"
+    ],
+    "affine": [
+        "derive_eq.Point",
+        "derive_ord.Score",
+        "derive_show.Point",
+        "enums_named.Event",
+        "enums_payload.Shape",
+        "enums_unit.Traffic",
+        "generic_types.Pair",
+        "match_basic.Signal",
+        "methods.Rect",
+        "methods_mut.Counter",
+        "struct_fields.Counter",
+        "struct_update.Bounds",
+        "structs.Point",
+        "trait_bounds.Comment",
+        "trait_bounds.Post",
+        "traits.Dog",
+        "catch_basic_demo.LookupError",
+        "catch_multi_demo.BadInput",
+        "catch_multi_demo.TooBig",
+        "default_value_demo.Missing",
+        "error_enum_demo.AgeError",
+        "error_struct_demo.TooBig",
+        "try_fails_demo.Missing"
+    ]
+}

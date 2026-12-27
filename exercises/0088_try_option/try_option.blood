@@ -1,0 +1,30 @@
+// Exercise 0088: ? on Option
+//
+// Inside a function that returns an `Option`, `?` unwraps a `Some` and returns
+// `.None` early when the value is `.None`.
+//
+// Implement `quarter` by calling `half_even` twice with `?`.
+//
+// HINT: `let half = half_even(n)?` then return `half_even(half)`.
+
+namespace try_option_demo
+
+fn half_even(n: u64) -> Option<u64> {
+    if n % 2 == 0 { .Some(n / 2) } else { .None }
+}
+
+pub fn quarter(n: u64) -> Option<u64> {
+    .None
+}
+
+test "divides even multiples of four" {
+    assert quarter(8) is .Some(v) && v == 2
+    assert quarter(4) is .Some(v) && v == 1
+}
+
+test "returns None when a step is odd" {
+    assert quarter(6) is .None
+    assert quarter(3) is .None
+}
+
+// I AM NOT DONE

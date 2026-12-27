@@ -1,0 +1,31 @@
+// Exercise 0074: String views
+//
+// A range slice of a `str` is a `view str`: it borrows text from the lender
+// without copying. Returning `view str` from a function lends a slice of a
+// borrowed parameter; the caller keeps the original string alive.
+//
+// Implement `first_two` and `tail`.
+//
+// HINT: `s[0..2]` is the first two bytes as a `view str`.
+// HINT: `s[1..]` is everything from byte 1 to the end.
+
+namespace view_str_demo
+
+pub fn first_two(s: view str) -> view str {
+    s[0..0]
+}
+
+pub fn tail(s: view str) -> view str {
+    s[0..0]
+}
+
+test "a view str is a slice of the lender" {
+    let text = "hello"
+    let head = first_two(text)
+    assert head == "he"
+    let rest = tail(text)
+    assert rest == "ello"
+    assert text == "hello"
+}
+
+// I AM NOT DONE

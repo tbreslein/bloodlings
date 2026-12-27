@@ -1,0 +1,35 @@
+// Exercise 0031: Struct update
+//
+// `Bounds { min, ..b }` builds a new struct with a changed field and copies
+// the remaining fields from `b`.
+//
+// Implement `with_min` to return a copy of `b` with `min` replaced.
+//
+// HINT: Write `Bounds { min, ..b }`.
+
+namespace struct_update
+
+pub struct Bounds {
+    min: u64
+    max: u64
+}
+
+pub fn with_min(b: Bounds, min: u64) -> Bounds {
+    Bounds { min: 0, max: 0 }
+}
+
+test "changes one field and keeps the rest" {
+    let b = Bounds { min: 1, max: 5 }
+    let c = with_min(b, 3)
+    assert c.min == 3
+    assert c.max == 5
+}
+
+test "does not change the original" {
+    let b = Bounds { min: 1, max: 5 }
+    let c = with_min(b, 3)
+    assert b.min == 1 && b.max == 5
+    assert c.min == 3
+}
+
+// I AM NOT DONE

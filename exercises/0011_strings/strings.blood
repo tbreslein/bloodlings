@@ -1,0 +1,39 @@
+// Exercise 0011: Strings
+//
+// A `str` is UTF-8 text in double quotes. Escapes start with a backslash:
+// `\t` is a tab, `\n` is a newline, and `\"` is a quote. Call `.len()` for
+// the byte length. There is no `+` operator on strings.
+//
+// Return the lengths described by the function names.
+//
+// HINT: `"\t\n".len()` is 2 because each escape is one character.
+// HINT: Use `.len()` on the parameter `s` for `own_len`.
+
+namespace strings
+
+pub fn tab_newline_len() -> u64 {
+    0
+}
+
+pub fn quoted_len() -> u64 {
+    0
+}
+
+pub fn own_len(s: str) -> u64 {
+    0
+}
+
+test "escapes count as one character each" {
+    assert tab_newline_len() == 2
+}
+
+test "an escaped quote is part of the string" {
+    assert quoted_len() == 3
+}
+
+test "len works on a string parameter" {
+    assert own_len("hello") == 5
+    assert own_len("") == 0
+}
+
+// I AM NOT DONE

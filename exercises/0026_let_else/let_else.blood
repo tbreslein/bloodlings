@@ -1,0 +1,25 @@
+// Exercise 0026: let ... else
+//
+// `let pattern = value else { ... }` binds the pattern when it matches.
+// When it does not match, the `else` block must leave the function (for
+// example with `return`).
+//
+// Implement `unwrap_or_zero` using let-else.
+//
+// HINT: `let .Some(v) = x else { return 0 }` then return `v`.
+
+namespace let_else
+
+pub fn unwrap_or_zero(x: Option<u64>) -> u64 {
+    0
+}
+
+test "unwraps Some" {
+    assert unwrap_or_zero(.Some(5)) == 5
+}
+
+test "returns zero for None" {
+    assert unwrap_or_zero(.None) == 0
+}
+
+// I AM NOT DONE

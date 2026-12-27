@@ -1,0 +1,38 @@
+// Exercise 0033: Enums with payloads
+//
+// Tuple variants hold positional values: `Shape.Rect(2, 3)` and
+// `.Rect(w, h)`. A variant with one named field takes that value at
+// position 0: `Shape.Side(4)` and `.Side(len)`.
+//
+// Implement `area`.
+//
+// HINT: Match all three variants:
+//   .Side(len) => len * len
+//   .Rect(w, h) => w * h
+//   .Empty => 0
+
+namespace enums_payload
+
+pub enum Shape {
+    Side { len: u64 }
+    Rect(u64, u64)
+    Empty
+}
+
+pub fn area(s: Shape) -> u64 {
+    0
+}
+
+test "single-field variant" {
+    assert area(Shape.Side(4)) == 16
+}
+
+test "tuple variant" {
+    assert area(Shape.Rect(2, 3)) == 6
+}
+
+test "unit variant" {
+    assert area(Shape.Empty) == 0
+}
+
+// I AM NOT DONE

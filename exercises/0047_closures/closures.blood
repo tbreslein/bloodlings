@@ -1,0 +1,25 @@
+// Exercise 0047: Closures
+//
+// A closure is an inline function: `{ x => x + 1 }`. A parameter written as
+// `u64 -> u64` accepts a closure. A closure as the final argument can follow
+// the call as a trailing block: `transform(3) { x => x * 2 }`.
+//
+// Implement `transform` so it calls `f` with `x`.
+//
+// HINT: The body is `f(x)`. Both tests pass a closure as `f`.
+
+namespace closures
+
+pub fn transform(x: u64, f: u64 -> u64) -> u64 {
+    0
+}
+
+test "passes a closure as an argument" {
+    assert transform(3, { x => x + 1 }) == 4
+}
+
+test "passes a trailing closure" {
+    assert transform(3) { x => x * 2 } == 6
+}
+
+// I AM NOT DONE

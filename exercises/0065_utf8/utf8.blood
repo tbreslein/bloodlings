@@ -1,0 +1,61 @@
+// Exercise 0065: UTF-8
+//
+// A `str` is UTF-8 text. `.chars()` iterates its Unicode scalar values,
+// `.is_char_boundary(i)` says whether byte `i` starts a character,
+// `.byte(i)` reads the raw byte at `i`, and `std.text.from_utf8(vec)` turns
+// bytes into a `str` or fails `Malformed` on invalid UTF-8.
+//
+// Implement the four functions.
+//
+// HINT: `for _c in s.chars() { count += 1 }`.
+// HINT: `s.is_char_boundary(i)`.
+// HINT: `std.text.from_utf8(bytes)` fails `Malformed`; propagate it with `?`.
+// HINT: `std.bytes.of_str(s)` makes a `Vec<u8>` from a `str`; pass it to
+// `from_utf8` and return the result with `?`.
+
+namespace utf8_demo
+
+pub fn char_count(s: str) -> u64 {
+    0
+}
+
+pub fn is_boundary(s: str, i: u64) -> bool {
+    false
+}
+
+pub fn byte_of(s: str, i: u64) -> u8 {
+    0
+}
+
+pub fn decode_owned(s: str) -> str fails { Malformed } {
+    ""
+}
+
+test "chars counts characters, not bytes" {
+    assert char_count("hello") == 5
+    assert char_count("hé") == 2
+    assert char_count("") == 0
+}
+
+test "boundaries mark the start of each character" {
+    assert is_boundary("hé", 0)
+    assert is_boundary("hé", 1)
+    assert !is_boundary("hé", 2)
+    assert is_boundary("hé", 3)
+}
+
+test "byte reads raw bytes" {
+    let s = "hé"
+    assert byte_of(s, 0) == 'h'
+    assert byte_of(s, 1) == 0xC3
+    assert byte_of(s, 2) == 0xA9
+}
+
+test "decode copies bytes into an owned str and rejects bad UTF-8" {
+    assert decode_owned("hi")? == "hi"
+    let bad: Vec<u8> = [255]
+    let result = try std.text.from_utf8(bad)
+    assert result is .Err(_)
+}
+
+// I AM NOT DONE

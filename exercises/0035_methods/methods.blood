@@ -1,0 +1,37 @@
+// Exercise 0035: Methods
+//
+// A companion function whose first parameter is the type is a method:
+// `pub fn Rect.area(r: Rect) -> u64` is called as `rect.area()`. A function
+// taking no receiver is called on the type: `Rect.square(5)`.
+//
+// Implement `Rect.square` and `Rect.area`.
+//
+// HINT: `Rect.square` builds `Rect { width: side, height: side }`.
+// HINT: `Rect.area` multiplies `r.width * r.height`.
+
+namespace methods
+
+pub struct Rect {
+    width: u64
+    height: u64
+}
+
+pub fn Rect.square(side: u64) -> Rect {
+    Rect { width: 0, height: 0 }
+}
+
+pub fn Rect.area(r: Rect) -> u64 {
+    0
+}
+
+test "methods use dot calls" {
+    let r = Rect { width: 3, height: 4 }
+    assert r.area() == 12
+}
+
+test "companion functions are called on the type" {
+    let s = Rect.square(5)
+    assert s.area() == 25
+}
+
+// I AM NOT DONE

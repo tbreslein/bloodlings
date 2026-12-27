@@ -1,0 +1,46 @@
+// Exercise 0073: Views
+//
+// `view T` is a read-only borrow of a `T`. A function can take `view T` and
+// can return `view T` borrowed from one of its parameters; the caller must
+// keep the lender alive while the view is used.
+//
+// Implement `x_of` and `sum_view`. `ref_point` is given as an example of
+// returning a view of a parameter.
+//
+// HINT: `p.x` and `p.x + p.y` read through a view.
+
+namespace views_demo
+
+@derive(Copy)
+pub struct Point {
+    x: u64
+    y: u64
+}
+
+pub fn x_of(p: view Point) -> u64 {
+    0
+}
+
+pub fn sum_view(p: view Point) -> u64 {
+    0
+}
+
+pub fn ref_point(p: Point) -> view Point {
+    p
+}
+
+test "view parameters read fields" {
+    let p = Point { x: 3, y: 4 }
+    assert x_of(p) == 3
+    assert sum_view(p) == 7
+}
+
+test "a returned view borrows from its lender" {
+    let p = Point { x: 3, y: 4 }
+    let r = ref_point(p)
+    assert r.x == 3 && r.y == 4
+    assert sum_view(r) == 7
+    assert p.x == 3
+}
+
+// I AM NOT DONE

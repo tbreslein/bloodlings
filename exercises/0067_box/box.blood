@@ -1,0 +1,48 @@
+// Exercise 0067: Box
+//
+// `Box<T>` owns one value on the heap. `Box.new(value)` allocates,
+// `.get()` returns a copy (when `T` is `Clone`), `.view()` borrows it,
+// `.set(value)` replaces it, `.take()` moves the value out, and `.is_empty()`
+// reports whether it was taken.
+//
+// Implement the four functions. Some methods need the element type spelled
+// out, as in `b.get<u64>()`.
+//
+// HINT: `Box.new<u64>(value)`.
+// HINT: `b.get<u64>()`, `b.set<u64>(value)`, `b.take<u64>()`.
+
+namespace box_demo
+
+pub fn make(value: u64) -> Box<u64> {
+    Box.new<u64>(0)
+}
+
+pub fn read(b: Box<u64>) -> u64 {
+    0
+}
+
+pub fn overwrite(mut b: Box<u64>, value: u64) {
+}
+
+pub fn take_value(mut b: Box<u64>) -> u64 {
+    0
+}
+
+test "Box new and get" {
+    let b = make(7)
+    assert read(b) == 7
+}
+
+test "Box set replaces the contents" {
+    let b = make(7)
+    overwrite(mut b, 9)
+    assert read(b) == 9
+}
+
+test "Box take moves the value out" {
+    let b = make(11)
+    assert take_value(mut b) == 11
+    assert b.is_empty()
+}
+
+// I AM NOT DONE

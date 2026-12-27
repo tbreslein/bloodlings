@@ -1,0 +1,28 @@
+// Exercise 0097: ensures postconditions
+//
+// `ensures { r => condition }` is an exit contract on a function. `r` is the
+// returned value; a false condition traps with `EnsuresViolation` (it is not a
+// `fails` error). A function that exits with `fail` skips `ensures`.
+//
+// Keep the postcondition and implement `clamp` so values above 10 become 10.
+//
+// HINT: `if n > 10 { 10 } else { n }`.
+
+namespace ensures_demo
+
+pub fn clamp(n: u64) -> u64 ensures { r => r <= 10 } {
+    0
+}
+
+test "values within the cap are unchanged" {
+    assert clamp(0) == 0
+    assert clamp(3) == 3
+    assert clamp(10) == 10
+}
+
+test "values above the cap are clamped" {
+    assert clamp(11) == 10
+    assert clamp(25) == 10
+}
+
+// I AM NOT DONE

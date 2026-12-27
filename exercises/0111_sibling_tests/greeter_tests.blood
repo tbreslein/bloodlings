@@ -1,0 +1,9 @@
+namespace sibling_tests_demo
+
+test "quadruple uses the private helper" {
+    assert quadruple(3) == 12
+}
+
+test "sibling tests can call private helpers" {
+    assert twice(5) == 10
+}

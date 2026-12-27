@@ -1,0 +1,43 @@
+// Exercise 0087: Propagating failures with ?
+//
+// `?` passes a failure up to the caller. The enclosing function must name the
+// error in its own `fails` row. In a test, `expr?` marks the test failed when
+// the call fails, and `try expr` gives you a `Result` to inspect.
+//
+// `find` is given. Implement `lookup` so it calls `find(n)` and returns that
+// value plus 1, propagating `Missing` with `?`.
+//
+// HINT: `find(n)? + 1`.
+
+namespace try_fails_demo
+
+pub struct Missing {
+    key: u64
+}
+
+fn find(n: u64) -> u64 fails { Missing } {
+    if n > 3 {
+        fail Missing { key: n }
+    } else {
+        n * 10
+    }
+}
+
+pub fn lookup(n: u64) -> u64 fails { Missing } {
+    0
+}
+
+test "propagates success values" {
+    assert lookup(2)? == 21
+    assert lookup(3)? == 31
+}
+
+test "propagates the failure unchanged" {
+    let result = try lookup(9)
+    assert match result {
+        .Ok(_) => false,
+        .Err(Missing { key }) => key == 9,
+    }
+}
+
+// I AM NOT DONE

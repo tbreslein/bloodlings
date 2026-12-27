@@ -1,0 +1,42 @@
+// Exercise 0102: Stateful layers
+//
+// A layer may take constructor parameters: `layer S.Impl(param: T): S`.
+// A `let` step inside the layer body runs when the layer is built and is
+// available to every operation. The caller supplies arguments when providing:
+// `provide { S.Impl(value) }`.
+//
+// Fix `Offset.Shift.add` to return `n + step`.
+//
+// HINT: The layer already binds `let step: u64 = delta`; use it in `add`.
+
+namespace stateful_layer_demo
+
+pub service Offset default Offset.Zero {
+    fn add(n: u64) -> u64;
+}
+
+pub layer Offset.Zero: Offset {
+    fn add(n: u64) -> u64 {
+        n
+    }
+}
+
+pub layer Offset.Shift(delta: u64): Offset {
+    let step: u64 = delta
+    fn add(n: u64) -> u64 {
+        step
+    }
+}
+
+pub fn shifted(n: u64, delta: u64) -> u64 {
+    provide { Offset.Shift(delta) } {
+        Offset.add(n)
+    }
+}
+
+test "layer state comes from the constructor argument" {
+    assert shifted(10, 5) == 15
+    assert shifted(1, 2) == 3
+}
+
+// I AM NOT DONE

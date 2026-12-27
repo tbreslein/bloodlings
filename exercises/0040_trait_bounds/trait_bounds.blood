@@ -1,0 +1,49 @@
+// Exercise 0040: Trait bounds
+//
+// `fn total<T: Score>(a: T, b: T) -> u64` accepts any `T` that implements
+// `Score`. Inside the function you can call the trait's methods on `a` and
+// `b`.
+//
+// Implement `total` to return both scores added together.
+//
+// HINT: `a.score() + b.score()`.
+
+namespace trait_bounds
+
+pub trait Score {
+    fn score(x: Self) -> u64;
+}
+
+pub struct Post {
+    likes: u64
+}
+
+pub struct Comment {
+    likes: u64
+}
+
+impl Score for Post {
+    fn score(x: Post) -> u64 {
+        x.likes
+    }
+}
+
+impl Score for Comment {
+    fn score(x: Comment) -> u64 {
+        x.likes
+    }
+}
+
+pub fn total<T: Score>(a: T, b: T) -> u64 {
+    0
+}
+
+test "adds scores for posts" {
+    assert total(Post { likes: 3 }, Post { likes: 4 }) == 7
+}
+
+test "adds scores for comments" {
+    assert total(Comment { likes: 10 }, Comment { likes: 1 }) == 11
+}
+
+// I AM NOT DONE

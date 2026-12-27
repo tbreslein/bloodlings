@@ -1,0 +1,6 @@
+Package {
+    name: "bloodlings"
+    ffi: Ffi {
+        symbols: ["abs", "bloodlings_*"]
+    }
+}

@@ -1,0 +1,37 @@
+// Exercise 0030: Struct field defaults
+//
+// A struct field can declare a default: `retries: u64 = 3`. A struct literal
+// may leave that field out and the default is used.
+//
+// Make `default_config` use the defaults for `retries` and `verbose`.
+// (`Config { name: "job", retries: 5 }` in the test already works.)
+//
+// HINT: Remove the `retries:` and `verbose:` fields from the literal so only
+// `Config { name: "app" }` remains.
+
+namespace struct_defaults
+
+pub struct Config {
+    name: str
+    retries: u64 = 3
+    verbose: bool = false
+}
+
+pub fn default_config() -> Config {
+    Config { name: "app", retries: 0, verbose: true }
+}
+
+test "omitted fields take their defaults" {
+    let c = default_config()
+    assert c.name == "app"
+    assert c.retries == 3
+    assert !c.verbose
+}
+
+test "explicit values override defaults" {
+    let c = Config { name: "job", retries: 5 }
+    assert c.retries == 5
+    assert !c.verbose
+}
+
+// I AM NOT DONE

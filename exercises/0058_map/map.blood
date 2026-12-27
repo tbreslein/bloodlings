@@ -1,0 +1,65 @@
+// Exercise 0058: Map
+//
+// `Map.new()` makes an empty hash map. `m.insert(key, value)` adds or updates an
+// entry, `m.contains(key)` tests membership, `m.lookup(key)` returns
+// `Option<u64>` (cloned), `m.get_view(key)` borrows the value, and
+// `m.remove(key)` removes and returns the old value as an `Option`.
+//
+// Implement the five functions.
+//
+// HINT: `m.insert(key, value)`.
+// HINT: `m.lookup(key)`, `m.contains(key)`, and `m.get_view(key)`.
+// HINT: `m.remove(key)` returns `Option<u64>`.
+
+namespace map_basics
+
+pub fn put(mut m: Map<u64, u64>, key: u64, value: u64) {
+}
+
+pub fn has(m: Map<u64, u64>, key: u64) -> bool {
+    false
+}
+
+pub fn lookup(m: Map<u64, u64>, key: u64) -> Option<u64> {
+    .None
+}
+
+pub fn doubled(m: Map<u64, u64>, key: u64) -> u64 {
+    0
+}
+
+pub fn remove_key(mut m: Map<u64, u64>, key: u64) -> Option<u64> {
+    .None
+}
+
+test "insert and contains build a map" {
+    let m: Map<u64, u64> = Map.new()
+    put(mut m, 1, 10)
+    put(mut m, 2, 20)
+    assert m.len() == 2
+    assert has(m, 1) && !has(m, 9)
+}
+
+test "lookup clones the value" {
+    let m: Map<u64, u64> = Map.new()
+    put(mut m, 1, 10)
+    assert lookup(m, 1) is .Some(v) && v == 10
+    assert lookup(m, 9) is .None
+}
+
+test "get_view reads without cloning" {
+    let m: Map<u64, u64> = Map.new()
+    put(mut m, 2, 20)
+    assert doubled(m, 2) == 40
+    assert doubled(m, 9) == 0
+}
+
+test "remove takes the entry out" {
+    let m: Map<u64, u64> = Map.new()
+    put(mut m, 1, 10)
+    assert remove_key(mut m, 1) is .Some(v) && v == 10
+    assert !has(m, 1)
+    assert remove_key(mut m, 1) is .None
+}
+
+// I AM NOT DONE

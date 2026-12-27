@@ -1,0 +1,46 @@
+// Exercise 0029: Struct fields
+//
+// Struct fields can be written with `value.field = new_value`, including
+// nested fields like `pair.left.count`. The shorthand `Counter { count }`
+// fills a field from a local with the same name.
+//
+// Implement `make` using shorthand and `nested_sum` using field writes.
+// `nested_sum` should add one to `pair.left.count`, then return the sum of
+// both counters.
+//
+// HINT: `Counter { count }` is short for `Counter { count: count }`.
+// HINT: `pair.left.count = pair.left.count + 1` writes the nested field.
+
+namespace struct_fields
+
+pub struct Counter {
+    count: u64
+}
+
+pub struct Pair {
+    left: Counter
+    right: Counter
+}
+
+pub fn make(count: u64) -> Counter {
+    Counter { count: 0 }
+}
+
+pub fn nested_sum(first: u64, second: u64) -> u64 {
+    let pair = Pair {
+        left: Counter { count: first }
+        right: Counter { count: second }
+    }
+    pair.left.count + pair.right.count
+}
+
+test "shorthand fills a field" {
+    assert make(7).count == 7
+}
+
+test "writes a nested field" {
+    assert nested_sum(1, 2) == 4
+    assert nested_sum(10, 0) == 11
+}
+
+// I AM NOT DONE

@@ -1,0 +1,53 @@
+// Exercise 0095: errdefer with linear values
+//
+// A linear resource can be released by `errdefer` on failure and consumed
+// explicitly on the success path. The compiler tracks both paths, so each
+// exits with the resource consumed exactly once.
+//
+// Implement `run`:
+//   let r = Res { id: 7 }
+//   errdefer release(move r, mut out)
+//   if fail_it, fail Boom {}
+//   release(move r, mut out)
+//   out.push(1)
+//
+// HINT: On success the log is [7, 1]; on failure it is [7].
+
+namespace errdefer_linear_demo
+
+@derive(Copy)
+pub struct Boom {}
+
+pub linear struct Res {
+    id: u64
+}
+
+fn release(move r: Res, mut out: Vec<u64>) {
+    let Res { id } = move r
+    out.push(id)
+}
+
+pub fn run(fail_it: bool, mut out: Vec<u64>) fails { Boom } {
+    let r = Res { id: 0 }
+    release(move r, mut out)
+}
+
+test "success releases explicitly" {
+    let ok: Vec<u64> = []
+    run(false, mut ok)?
+    assert ok.len() == 2 && ok[0] == 7 && ok[1] == 1
+}
+
+test "failure releases through errdefer" {
+    let bad: Vec<u64> = []
+    let failed = try {
+        run(true, mut bad)?
+        false
+    } catch {
+        Boom { .. } => true
+    }
+    assert failed
+    assert bad.len() == 1 && bad[0] == 7
+}
+
+// I AM NOT DONE

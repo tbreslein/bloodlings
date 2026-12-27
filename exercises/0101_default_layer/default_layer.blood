@@ -1,0 +1,38 @@
+// Exercise 0101: Default layers
+//
+// `service S default L` names a default layer `L`. A `main` that declares
+// `needs { S }` gets `L` wired automatically, with no `provide` block. Tests
+// still write `provide { L }` or another layer to choose explicitly.
+//
+// Implement `current` by calling `Answer.value()`. The `main` below shows the
+// default layer being used automatically when the file is built as a program.
+//
+// HINT: The body is `Answer.value()`.
+
+namespace default_layer_demo
+
+pub service Answer default Answer.Default {
+    fn value() -> u64;
+}
+
+pub layer Answer.Default: Answer {
+    fn value() -> u64 {
+        42
+    }
+}
+
+pub fn current() -> u64 needs { Answer } {
+    0
+}
+
+test "the default layer can be provided explicitly" {
+    provide { Answer.Default } {
+        assert current() == 42
+    }
+}
+
+pub fn main() -> u8 needs { Answer } {
+    if current() == 42 { 0 } else { 1 }
+}
+
+// I AM NOT DONE

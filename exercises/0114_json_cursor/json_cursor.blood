@@ -1,0 +1,31 @@
+// Exercise 0114: Walking JSON with Cursor
+//
+// `std.json.Cursor.new(bytes)` starts a zero-allocation JSON walk. Use
+// `.field("name")?` to enter an object field and `.as_u64()?` to read a number.
+// Invalid or missing data fails `std.json.Bad`.
+//
+// Implement `read_age` to return the `age` field of a JSON object.
+//
+// HINT: Build bytes with `let bytes = std.bytes.of_str(text)`, then
+// `let c = std.json.Cursor.new(bytes)`, then
+// `let age = c.field("age")?.as_u64()?`.
+
+namespace json_cursor_demo
+
+pub fn read_age(text: str) -> u64 fails { std.json.Bad } {
+    0
+}
+
+test "reads a field without building a document" {
+    assert read_age("{\"name\":\"Ada\",\"age\":36}")? == 36
+    assert read_age("{\"age\":7}")? == 7
+}
+
+test "malformed or missing fields fail with Bad" {
+    let bad = try read_age("{broken")
+    assert bad is .Err(_)
+    let missing = try read_age("{\"name\":\"Ada\"}")
+    assert missing is .Err(_)
+}
+
+// I AM NOT DONE

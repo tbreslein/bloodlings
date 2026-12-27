@@ -1,0 +1,27 @@
+// Exercise 0066: Arena slices
+//
+// `provide { std.mem.Arena } { ... }` opens an arena. Slices allocated inside
+// with `std.slice.new<T>(len, value)` live only inside the block and are freed
+// when it exits. Returning such a slice is refused (`region_escape_return`).
+//
+// Implement `sum_slice(n)` which makes `n` copies of 2 in the arena block and
+// returns their sum.
+//
+// HINT: Inside `provide { std.mem.Arena } { ... }`:
+//   let xs: [u64] = std.slice.new(n, 2)
+//   loop over `xs` and add each value to a `let total: u64 = 0`
+//   return `total` as the block's value.
+
+namespace arena_demo
+
+pub fn sum_slice(n: u64) -> u64 {
+    0
+}
+
+test "sums an arena-allocated slice" {
+    assert sum_slice(0) == 0
+    assert sum_slice(1) == 2
+    assert sum_slice(4) == 8
+}
+
+// I AM NOT DONE

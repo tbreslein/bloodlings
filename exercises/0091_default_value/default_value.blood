@@ -1,0 +1,41 @@
+// Exercise 0091: The ?? default operator
+//
+// `expr ?? fallback` evaluates to `expr` when it succeeds, and to `fallback`
+// when `expr` fails or is `.None`. It works on failures and on `Option`.
+//
+// Implement `or_default` and `opt_or`.
+//
+// HINT: `find(n) ?? 99`.
+// HINT: `x ?? fallback`.
+
+namespace default_value_demo
+
+pub struct Missing {}
+
+fn find(n: u64) -> u64 fails { Missing } {
+    if n > 5 {
+        fail Missing {}
+    } else {
+        n * 2
+    }
+}
+
+pub fn or_default(n: u64) -> u64 {
+    0
+}
+
+pub fn opt_or(x: Option<u64>, fallback: u64) -> u64 {
+    0
+}
+
+test "?? supplies a default for a failure" {
+    assert or_default(2) == 4
+    assert or_default(9) == 99
+}
+
+test "?? supplies a default for None" {
+    assert opt_or(.Some(3), 0) == 3
+    assert opt_or(.None, 7) == 7
+}
+
+// I AM NOT DONE

@@ -1,0 +1,27 @@
+// Exercise 0048: Closure capture
+//
+// A closure can read variables from the function around it. Here `base` is
+// in scope, so a closure inside `add_base` can add `base` to its argument.
+//
+// Implement `add_base` by passing a closure to `apply`.
+//
+// HINT: `apply(x) { v => v + base }`.
+// HINT: `base` is captured from the surrounding function, not passed to
+// `apply` as an argument.
+
+namespace closure_capture
+
+pub fn apply(x: u64, f: u64 -> u64) -> u64 {
+    f(x)
+}
+
+pub fn add_base(x: u64, base: u64) -> u64 {
+    0
+}
+
+test "closure captures a parameter" {
+    assert add_base(5, 10) == 15
+    assert add_base(0, 7) == 7
+}
+
+// I AM NOT DONE

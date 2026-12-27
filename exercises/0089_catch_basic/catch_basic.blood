@@ -1,0 +1,51 @@
+// Exercise 0089: try and catch
+//
+// `try { ... } catch { ... }` handles failures. Catch arms name the enum error
+// and its variant, such as `LookupError.Missing { key }`, and may have a
+// `pattern if condition =>` guard. Arms are checked top to bottom.
+//
+// `load` is given. Implement `recover`:
+//   Missing with key > 10 -> 1000
+//   any other Missing     -> 5
+//   Closed                -> 0
+//
+// HINT:
+//   try {
+//       load(input)?
+//   } catch {
+//       LookupError.Missing { key } if key > 10 => 1000,
+//       LookupError.Missing { .. } => 5,
+//       LookupError.Closed => 0,
+//   }
+
+namespace catch_basic_demo
+
+pub enum LookupError {
+    Missing { key: u64 }
+    Closed
+}
+
+fn load(key: u64) -> u64 fails { LookupError } {
+    if key == 0 { fail .Closed }
+    if key % 2 == 0 { fail .Missing { key } }
+    key * 10
+}
+
+pub fn recover(input: u64) -> u64 {
+    0
+}
+
+test "successful loads pass through" {
+    assert recover(3) == 30
+}
+
+test "missing keys use guarded catch arms" {
+    assert recover(4) == 5
+    assert recover(12) == 1000
+}
+
+test "closed errors get their own arm" {
+    assert recover(0) == 0
+}
+
+// I AM NOT DONE

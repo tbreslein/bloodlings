@@ -1,0 +1,37 @@
+// Exercise 0072: Clone and to_owned
+//
+// `.clone()` makes an independent owned copy of an owning value.
+// `.to_owned()` turns a borrowed `view str` into an owned `str`.
+//
+// Implement `duplicate` and `own`.
+//
+// HINT: `duplicate` returns `(v.clone(), v.clone())`.
+// HINT: `own` returns `s.to_owned()`.
+
+namespace clone_owned
+
+pub fn duplicate(v: Vec<u64>) -> (Vec<u64>, Vec<u64>) {
+    (Vec.new(), Vec.new())
+}
+
+pub fn own(s: view str) -> str {
+    ""
+}
+
+test "clones are independent owners" {
+    let v: Vec<u64> = [1, 2]
+    let (a, b) = duplicate(v)
+    assert a.len() == 2 && b.len() == 2
+    a.push(3)
+    assert a.len() == 3 && b.len() == 2
+    assert v.len() == 2
+}
+
+test "a view str becomes an owned str" {
+    let text = "hello"
+    let owned = own(text)
+    assert owned == "hello"
+    assert text.len() == 5
+}
+
+// I AM NOT DONE

@@ -1,0 +1,30 @@
+// Exercise 0005: Integers
+//
+// Blood has sized integers: `u8`, `u16`, `u32`, `u64` and their signed
+// counterparts `i8`, `i16`, `i32`, `i64`. A literal takes the type of the
+// place it fills, so no suffix is needed.
+//
+// Return the largest `u8` and the smallest `i8`.
+//
+// HINT: `u8` holds 0 through 255. `i8` holds -128 through 127.
+// HINT: The return types already say which type the literals get.
+
+namespace integers
+
+pub fn max_u8() -> u8 {
+    0
+}
+
+pub fn min_i8() -> i8 {
+    0
+}
+
+test "largest unsigned byte" {
+    assert max_u8() == 255
+}
+
+test "smallest signed byte" {
+    assert min_i8() == -128
+}
+
+// I AM NOT DONE

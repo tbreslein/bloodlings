@@ -1,0 +1,43 @@
+// Exercise 0063: Arrays and slices
+//
+// A fixed array has type `[u64; N]`, a slice has type `[u64]`. Arrays, `Vec`s,
+// and string-like containers auto-borrow to slice parameters. A range slice
+// like `xs[1..]` or `xs[..2]` is itself a slice view.
+//
+// Implement the three functions.
+//
+// HINT: Loop over `xs` and add up its items for `total`.
+// HINT: `xs[1..]` slices from index 1 to the end; pass it to `total`.
+// HINT: `xs[..2]` slices the first two items.
+
+namespace arrays_slices
+
+pub fn total(xs: [u64]) -> u64 {
+    0
+}
+
+pub fn tail_sum(xs: [u64]) -> u64 {
+    0
+}
+
+pub fn first_two_sum(xs: [u64]) -> u64 {
+    0
+}
+
+test "a fixed array auto-borrows to a slice parameter" {
+    let arr: [u64; 4] = [1, 2, 3, 4]
+    assert total(arr) == 10
+    assert total([4, 5, 6]) == 15
+}
+
+test "open-ended slice takes the tail" {
+    let arr: [u64; 4] = [1, 2, 3, 4]
+    assert tail_sum(arr) == 9
+}
+
+test "slice from the start takes a prefix" {
+    let arr: [u64; 4] = [1, 2, 3, 4]
+    assert first_two_sum(arr) == 3
+}
+
+// I AM NOT DONE

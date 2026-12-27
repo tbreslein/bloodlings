@@ -1,0 +1,55 @@
+// Exercise 0109: Layers and failure rows
+//
+// A service operation may declare `fails { E }`. A layer implementation that
+// cannot fail may omit the `fails` row (or declare a narrower one); the
+// service operation callers still see the service's declared failure row.
+//
+// Fix `Store.Memory.load` to return `key * 10`. `Store.Flaky` declares
+// `fails { Busy }` because it fails for key 0.
+//
+// HINT: The body is `key * 10`.
+
+namespace layer_fails_demo
+
+@derive(Copy)
+pub struct Busy {}
+
+pub service Store {
+    fn load(key: u64) -> u64 fails { Busy };
+}
+
+pub layer Store.Memory: Store {
+    fn load(key: u64) -> u64 {
+        key * 0
+    }
+}
+
+pub layer Store.Flaky: Store {
+    fn load(key: u64) -> u64 fails { Busy } {
+        if key == 0 { fail Busy {} } else { key * 10 }
+    }
+}
+
+pub fn read(key: u64) -> u64 needs { Store } fails { Busy } {
+    Store.load(key)?
+}
+
+test "a layer can omit the fails row" {
+    provide { Store.Memory } {
+        assert read(3)? == 30
+        assert read(0)? == 0
+    }
+}
+
+test "a failing layer declares its failure" {
+    provide { Store.Flaky } {
+        assert read(3)? == 30
+        let result = try read(0)
+        assert match result {
+            .Ok(_) => false,
+            .Err(Busy { .. }) => true,
+        }
+    }
+}
+
+// I AM NOT DONE

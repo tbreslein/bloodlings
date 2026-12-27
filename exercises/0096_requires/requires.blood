@@ -1,0 +1,29 @@
+// Exercise 0096: requires preconditions
+//
+// `requires condition` on a function is an entry contract. It runs at call
+// time; a false condition traps with `RequiresViolation` (it is not a `fails`
+// error and cannot be caught). Contracts are for programmer invariants.
+//
+// Keep the `requires b > 0` contract and implement `safe_divide` to return
+// integer `a / b`.
+//
+// HINT: The body is `a / b`. Tests only call it with valid divisors because a
+// violated contract traps the test.
+
+namespace requires_demo
+
+pub fn safe_divide(a: u64, b: u64) -> u64 requires b > 0 {
+    0
+}
+
+test "divides valid values" {
+    assert safe_divide(10, 2) == 5
+    assert safe_divide(9, 3) == 3
+}
+
+test "works with a dynamic divisor" {
+    let d: u64 = 1
+    assert safe_divide(10, d) == 10
+}
+
+// I AM NOT DONE

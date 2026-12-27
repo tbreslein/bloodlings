@@ -1,0 +1,48 @@
+// Exercise 0105: Bundles
+//
+// `bundle Name = { LayerA, LayerB }` groups layers under one name.
+// `provide { Name }` is the same as providing every member layer; `needs`
+// also accepts a bundle. Here `Number.Double` wraps `Number.One`, so the two
+// together answer 2.
+//
+// Implement `read` by calling `Number.value()`.
+//
+// HINT: The body is `Number.value()`.
+
+namespace bundles_demo
+
+pub service Number {
+    fn value() -> u64;
+}
+
+pub layer Number.One: Number {
+    fn value() -> u64 {
+        1
+    }
+}
+
+pub layer Number.Double: Number needs { Number } {
+    fn value() -> u64 {
+        Number.value() * 2
+    }
+}
+
+pub bundle Twice = { Number.One, Number.Double }
+
+pub fn read() -> u64 needs { Number } {
+    0
+}
+
+test "provides the whole bundle" {
+    provide { Twice } {
+        assert read() == 2
+    }
+}
+
+test "the base layer alone still works" {
+    provide { Number.One } {
+        assert read() == 1
+    }
+}
+
+// I AM NOT DONE

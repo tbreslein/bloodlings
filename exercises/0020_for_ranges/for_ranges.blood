@@ -1,0 +1,34 @@
+// Exercise 0020: for ranges
+//
+// `for i in a..b` counts from `a` up to but not including `b`.
+// `for i in a..=b` includes `b`.
+//
+// Implement both sums.
+//
+// HINT: `exclusive_sum(n)` sums `0` through `n - 1` using `0..n`.
+// HINT: `inclusive_sum(n)` sums `1` through `n` using `1..=n`.
+// HINT: Start `total` as `let total: u64 = 0` before the loop.
+
+namespace for_ranges
+
+pub fn exclusive_sum(n: u64) -> u64 {
+    0
+}
+
+pub fn inclusive_sum(n: u64) -> u64 {
+    0
+}
+
+test "exclusive range stops before the end" {
+    assert exclusive_sum(5) == 10
+    assert exclusive_sum(1) == 0
+    assert exclusive_sum(0) == 0
+}
+
+test "inclusive range includes the end" {
+    assert inclusive_sum(5) == 15
+    assert inclusive_sum(1) == 1
+    assert inclusive_sum(0) == 0
+}
+
+// I AM NOT DONE

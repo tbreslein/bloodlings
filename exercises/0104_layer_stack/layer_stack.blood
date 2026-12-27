@@ -1,0 +1,49 @@
+// Exercise 0104: Stacking layers
+//
+// Several wrapping layers can appear in one `provide`. Layers in the list are
+// stacked above the base; the later wrapper is closest to the body. Each
+// wrapper calls the next outer `Step.apply`.
+//
+// Implement `run` so it provides `Step.Base`, `Step.Tens`, and `Step.Ones` in
+// that order and calls `Step.apply(n)`.
+//
+// HINT: With `provide { Step.Base, Step.Tens, Step.Ones }`, `Ones` runs first
+// (closest to the body), then `Tens`, then `Base`:
+//   Base(3) = 3
+//   Tens(3) = 3 * 10 + 1 = 31
+//   Ones(31) = 31 * 10 + 2 = 312
+
+namespace layer_stack_demo
+
+pub service Step {
+    fn apply(n: u64) -> u64;
+}
+
+pub layer Step.Base: Step {
+    fn apply(n: u64) -> u64 {
+        n
+    }
+}
+
+pub layer Step.Tens: Step needs { Step } {
+    fn apply(n: u64) -> u64 {
+        Step.apply(n) * 10 + 1
+    }
+}
+
+pub layer Step.Ones: Step needs { Step } {
+    fn apply(n: u64) -> u64 {
+        Step.apply(n) * 10 + 2
+    }
+}
+
+pub fn run(n: u64) -> u64 {
+    0
+}
+
+test "later wrappers are closer to the body" {
+    assert run(3) == 312
+    assert run(0) == 12
+}
+
+// I AM NOT DONE

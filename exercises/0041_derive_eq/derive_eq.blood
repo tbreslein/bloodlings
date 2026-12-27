@@ -1,0 +1,31 @@
+// Exercise 0041: Deriving Eq
+//
+// `@derive(Eq)` writes the `==` and `!=` implementations for a struct or
+// enum. Without it, comparing two struct values with `==` is a type error.
+//
+// Implement `same` using `==` on the two points.
+//
+// HINT: With `@derive(Eq)` above `Point`, the body is just `a == b`.
+
+namespace derive_eq
+
+@derive(Eq)
+pub struct Point {
+    x: u64
+    y: u64
+}
+
+pub fn same(a: Point, b: Point) -> bool {
+    false
+}
+
+test "equal points compare equal" {
+    assert same(Point { x: 1, y: 2 }, Point { x: 1, y: 2 })
+}
+
+test "different points are not equal" {
+    assert !same(Point { x: 1, y: 2 }, Point { x: 1, y: 3 })
+    assert !same(Point { x: 1, y: 2 }, Point { x: 3, y: 2 })
+}
+
+// I AM NOT DONE

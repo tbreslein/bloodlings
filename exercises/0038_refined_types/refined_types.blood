@@ -1,0 +1,31 @@
+// Exercise 0038: Refined types
+//
+// `type Percent = u64 where self <= 100` defines a type whose values must
+// satisfy the rule. `Percent(n)` traps if `n` breaks the rule;
+// `Percent.check(n)` returns `Option<Percent>` instead of trapping.
+//
+// Implement `parse_percent` using `Percent.check`.
+//
+// HINT: `Percent.check(n)` already returns `Option<Percent>`. Use it as the
+// function's result.
+
+namespace refined_types
+
+pub type Percent = u64 where self <= 100
+
+pub fn parse_percent(n: u64) -> Option<Percent> {
+    .None
+}
+
+test "accepts values inside the rule" {
+    assert parse_percent(0) is .Some(p) && p == 0
+    assert parse_percent(50) is .Some(p) && p == 50
+    assert parse_percent(100) is .Some(p) && p == 100
+}
+
+test "rejects values outside the rule" {
+    assert parse_percent(101) is .None
+    assert parse_percent(1000) is .None
+}
+
+// I AM NOT DONE

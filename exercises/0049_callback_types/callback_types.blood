@@ -1,0 +1,40 @@
+// Exercise 0049: Callback types
+//
+// `A -> B` is a callback parameter: it can be a closure, and it can capture.
+// `fn(A) -> B` is a stored function value: it can be a named function or a
+// closure with no captures.
+//
+// Implement `run_inline` and `run_stored` so both call their callback.
+//
+// HINT: Both bodies are `f(x)`.
+
+namespace callback_types
+
+pub fn double(x: u64) -> u64 {
+    x * 2
+}
+
+pub fn run_inline(x: u64, f: u64 -> u64) -> u64 {
+    0
+}
+
+pub fn run_stored(x: u64, f: fn(u64) -> u64) -> u64 {
+    0
+}
+
+test "inline callback can capture" {
+    let offset = 10
+    assert run_inline(5, { x => x + offset }) == 15
+}
+
+test "stored fn type takes a named function" {
+    assert run_stored(5, double) == 10
+    let op: fn(u64) -> u64 = double
+    assert op(7) == 14
+}
+
+test "stored fn type takes a capture-free closure" {
+    assert run_stored(5, { x => x * 3 }) == 15
+}
+
+// I AM NOT DONE

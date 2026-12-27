@@ -1,0 +1,33 @@
+// Exercise 0099: Implementing a layer
+//
+// `layer Service.Impl: Service { ... }` supplies the operations declared by
+// the service. The layer method has the service operation's parameters and
+// result, without `Pub` or a receiver.
+//
+// Fix `Greeter.Plain.greet` to return `"hi $name"`.
+//
+// HINT: The body is `"hi $name"`.
+
+namespace layer_impl_demo
+
+pub service Greeter {
+    fn greet(name: str) -> str;
+}
+
+pub layer Greeter.Plain: Greeter {
+    fn greet(name: str) -> str {
+        ""
+    }
+}
+
+pub fn hi() -> str needs { Greeter } {
+    Greeter.greet("Ada")
+}
+
+test "layer implements the service operation" {
+    provide { Greeter.Plain } {
+        assert hi() == "hi Ada"
+    }
+}
+
+// I AM NOT DONE

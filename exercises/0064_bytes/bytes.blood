@@ -1,0 +1,49 @@
+// Exercise 0064: Bytes
+//
+// `std.bytes.Bytes` is a growable byte buffer. `push_str` appends text,
+// `push_byte` appends one byte, `push_bytes` appends a byte slice,
+// `push_u64` appends decimal digits, `view_of` returns the bytes as `[u8]`,
+// `clear` empties it, and `into_vec` converts it to a `Vec<u8>`.
+//
+// Implement the three functions.
+//
+// HINT: Build `tagged` with `let b = std.bytes.Bytes.new()`, then
+// `b.push_str("hi")`, `b.push_byte(':')`, `b.push_u64(42)`.
+// HINT: `to_vec_bytes` pushes `b"AB"` with `push_bytes`, then `'C'` with
+// `push_byte`, and returns `b.into_vec()`.
+// HINT: In `clear_and_len`, call `b.clear()` before returning `b.len()`.
+
+namespace bytes_demo
+
+pub fn tagged() -> std.bytes.Bytes {
+    std.bytes.Bytes.new()
+}
+
+pub fn to_vec_bytes() -> Vec<u8> {
+    Vec.new()
+}
+
+pub fn clear_and_len() -> u64 {
+    let b = std.bytes.Bytes.new()
+    b.push_byte('x')
+    b.len()
+}
+
+test "push text, a byte, and a number" {
+    let b = tagged()
+    assert b.to_str()? == "hi:42"
+    assert b.len() == 5
+    assert b.view_of()[0] == 'h'
+}
+
+test "bytes become a Vec" {
+    let v = to_vec_bytes()
+    assert v.len() == 3
+    assert v[0] == 'A' && v[1] == 'B' && v[2] == 'C'
+}
+
+test "clear empties the buffer" {
+    assert clear_and_len() == 0
+}
+
+// I AM NOT DONE

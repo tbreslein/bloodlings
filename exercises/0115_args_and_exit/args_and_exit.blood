@@ -1,0 +1,45 @@
+// Exercise 0115: Arguments and exit status
+//
+// `pub fn main() -> u8` returns the process exit status. `std.os.args()`
+// returns the arguments after the program's name and needs `std.sys.Env`.
+// Writing to stdout needs `std.sys.Stdio` and can fail `std.sys.IoError`.
+//
+// Implement `run`:
+//   no arguments -> write "no args\n" and return 1
+//   otherwise    -> write "arg: ${args[0]}\n" and return 0
+//
+// HINT: Check `args.len() == 0`; write with `std.sys.Stdio.write_out(...)?`.
+// HINT: `main` handles `run`'s failure with `try` / `catch`.
+
+namespace args_and_exit_demo
+
+pub fn run(args: [str]) -> u8 needs { std.sys.Stdio } fails { std.sys.IoError } {
+    0
+}
+
+pub fn main() -> u8 needs { std.sys.Stdio, std.sys.Env } {
+    let args = std.os.args()
+    try {
+        run(args)?
+    } catch {
+        std.sys.IoError { .. } => 1,
+    }
+}
+
+test "writes the first argument" {
+    provide { std.sys.Stdio.Capture } {
+        let args = "hello".split(",")
+        assert run(args)? == 0
+        assert std.sys.Stdio.Capture.stdout_text()? == "arg: hello\n"
+    }
+}
+
+test "uses only the first of several arguments" {
+    provide { std.sys.Stdio.Capture } {
+        let args = "first,second".split(",")
+        assert run(args)? == 0
+        assert std.sys.Stdio.Capture.stdout_text()? == "arg: first\n"
+    }
+}
+
+// I AM NOT DONE

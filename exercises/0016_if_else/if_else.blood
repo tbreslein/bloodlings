@@ -1,0 +1,33 @@
+// Exercise 0016: if and else
+//
+// An `if` is an expression: its value is the value of the branch taken.
+// Chain more cases with `else if`, and end with `else`.
+//
+// Label the number:
+//   0        -> "zero"
+//   1..9     -> "small"   (1 through 9)
+//   anything -> "big"
+//
+// HINT: Write `if n == 0 { "zero" } else if n < 10 { "small" } else { "big" }`.
+
+namespace if_else
+
+pub fn label(n: u64) -> str {
+    "?"
+}
+
+test "zero has its own label" {
+    assert label(0) == "zero"
+}
+
+test "single digits are small" {
+    assert label(1) == "small"
+    assert label(9) == "small"
+}
+
+test "ten and up are big" {
+    assert label(10) == "big"
+    assert label(42) == "big"
+}
+
+// I AM NOT DONE

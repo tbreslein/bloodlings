@@ -1,0 +1,31 @@
+// Exercise 0019: while ... is
+//
+// `while expr is .Some(v)` keeps looping while `expr` matches the pattern,
+// and binds the payload to `v` for the body. It stops on `.None`.
+//
+// `step` returns the next number down, or None at zero. Implement
+// `steps_to_zero` to count how many steps it takes.
+//
+// HINT: `let left = start`, `let steps: u64 = 0`, then
+// `while step(left) is .Some(next) { left = next; steps += 1 }`.
+
+namespace while_is
+
+pub fn step(n: u64) -> Option<u64> {
+    if n == 0 { .None } else { .Some(n - 1) }
+}
+
+pub fn steps_to_zero(start: u64) -> u64 {
+    0
+}
+
+test "counts down to zero" {
+    assert steps_to_zero(3) == 3
+    assert steps_to_zero(1) == 1
+}
+
+test "zero takes no steps" {
+    assert steps_to_zero(0) == 0
+}
+
+// I AM NOT DONE

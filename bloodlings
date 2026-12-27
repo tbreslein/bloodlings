@@ -1,0 +1,182 @@
+#!/usr/bin/env bash
+# bloodlings — small exercises to learn Blood by fixing them.
+set -euo pipefail
+cd "$(dirname "$0")"
+
+MARKER='// I AM NOT DONE'
+
+dirs() {
+  local d
+  for d in exercises/*/; do
+    d=${d%/}
+    [ -d "$d" ] && printf '%s\n' "$d"
+  done
+}
+
+exercise_file() {
+  local f
+  for f in "$1"/*.blood; do
+    [ -f "$f" ] && { printf '%s\n' "$f"; return 0; }
+  done
+  return 1
+}
+
+resolve() {
+  local arg=$1 d base n
+  if [[ "$arg" =~ ^[0-9]+$ ]]; then
+    arg=$(printf '%04d' "$((10#$arg))")
+  fi
+  for d in $(dirs); do
+    base=${d#exercises/}
+    n=${base%%_*}
+    if [ "$base" = "$arg" ] || [ "$n" = "$arg" ] || [ "$base" = *"_$arg" ]; then
+      printf '%s\n' "$d"
+      return 0
+    fi
+  done
+  return 1
+}
+
+is_done() {
+  local file
+  file=$(exercise_file "$1") || return 1
+  ! grep -qF "$MARKER" "$file" && blood test "$file" >/dev/null 2>&1
+}
+
+pending_dir() {
+  local d
+  for d in $(dirs); do
+    if ! is_done "$d"; then
+      printf '%s\n' "$d"
+      return 0
+    fi
+  done
+  return 1
+}
+
+target=""
+pick_target() {
+  local arg=${1:-}
+  if [ -n "$arg" ]; then
+    target=$(resolve "$arg") || { echo "No exercise named '$arg'. Try ./bloodlings list." >&2; return 1; }
+  else
+    target=$(pending_dir) || { echo "All exercises complete!"; return 2; }
+  fi
+}
+
+run_exercise() {
+  local dir=$1 file
+  file=$(exercise_file "$dir")
+  echo "Exercise ${dir#exercises/}  ($file)"
+  echo
+  if grep -qF "$MARKER" "$file"; then
+    echo "Remove '$MARKER' from the file when you are done."
+    echo
+  fi
+  if blood test "$file"; then
+    if grep -qF "$MARKER" "$file"; then
+      echo
+      echo "Tests pass! Delete '$MARKER' from $file, then run ./bloodlings again."
+      return 1
+    fi
+    echo
+    echo "Exercise ${dir#exercises/} complete!"
+    return 0
+  fi
+  echo
+  echo "Not yet. Hint: ./bloodlings hint ${dir#exercises/}"
+  return 1
+}
+
+cmd=${1:-}
+case "$cmd" in
+  "" | run)
+    shift || true
+    status=0
+    pick_target "${1:-}" || status=$?
+    [ "$status" -eq 2 ] && exit 0
+    [ "$status" -ne 0 ] && exit 1
+    run_exercise "$target"
+    ;;
+  check)
+    failed=0
+    total=0
+    for d in $(dirs); do
+      total=$((total + 1))
+      if is_done "$d"; then
+        echo "[x] ${d#exercises/}"
+      else
+        echo "[ ] ${d#exercises/}"
+        failed=$((failed + 1))
+      fi
+    done
+    if [ "$failed" -gt 0 ]; then
+      echo
+      echo "$failed/$total exercises pending. The first: $(pending_dir)"
+      exit 1
+    fi
+    echo
+    echo "All $total exercises complete!"
+    ;;
+  list)
+    for d in $(dirs); do
+      if is_done "$d"; then
+        echo "[x] ${d#exercises/}"
+      else
+        echo "[ ] ${d#exercises/}"
+      fi
+    done
+    ;;
+  hint)
+    status=0
+    pick_target "${2:-}" || status=$?
+    [ "$status" -eq 2 ] && exit 0
+    [ "$status" -ne 0 ] && exit 1
+    file=$(exercise_file "$target")
+    echo "Exercise ${target#exercises/}  ($file)"
+    echo
+    hints=$(awk '
+      /^\/\/ HINT:/ { in_hint = 1; sub(/^\/\/ HINT: ?/, ""); print; next }
+      in_hint && /^\/\// { sub(/^\/\/ ?/, ""); print; next }
+      in_hint { exit }
+    ' "$file") || true
+    if [ -n "$hints" ]; then
+      echo "$hints"
+    else
+      echo "(no hint for this exercise)"
+    fi
+    ;;
+  reset)
+    status=0
+    pick_target "${2:-}" || status=$?
+    [ "$status" -eq 2 ] && exit 0
+    [ "$status" -ne 0 ] && exit 1
+    file=$(exercise_file "$target")
+    if git checkout -- "$file"; then
+      echo "Reset $file"
+    else
+      echo "Could not reset $file (is it tracked in git?)" >&2
+      exit 1
+    fi
+    ;;
+  -h | --help | help)
+    cat <<'EOF'
+Usage: ./bloodlings [command] [exercise]
+
+Commands:
+  (none)        Run the next incomplete exercise
+  run [N|NAME]  Run an exercise (default: next incomplete)
+  check         Test every exercise and report progress
+  list          List exercises and their status
+  hint [N]      Show the hint for an exercise (default: next incomplete)
+  reset [N]     Restore an exercise with `git checkout`
+
+Exercises live under exercises/. Edit the file, make its tests pass, then
+delete the `// I AM NOT DONE` line and run ./bloodlings again.
+EOF
+    ;;
+  *)
+    echo "Unknown command '$cmd'. Try ./bloodlings help." >&2
+    exit 1
+    ;;
+esac

@@ -1,0 +1,36 @@
+// Exercise 0044: Deriving Show
+//
+// `@derive(Show)` makes a value printable as text, both with
+// `std.text.show(value)` and with string interpolation.
+//
+// Implement `shown` to build a `Point` and return its displayed text.
+//
+// HINT: `let p = Point { x, y }; std.text.show(p)` (or `"$p"`).
+// HINT: The derived output includes the type name and each field name/value.
+
+namespace derive_show
+
+@derive(Show)
+pub struct Point {
+    x: u64
+    y: u64
+}
+
+pub fn shown(x: u64, y: u64) -> str {
+    ""
+}
+
+test "shows the type and fields" {
+    let s = shown(3, 4)
+    assert s.contains("Point")
+    assert s.contains("x: 3")
+    assert s.contains("y: 4")
+}
+
+test "uses the values passed in" {
+    let s = shown(9, 1)
+    assert s.contains("x: 9")
+    assert s.contains("y: 1")
+}
+
+// I AM NOT DONE

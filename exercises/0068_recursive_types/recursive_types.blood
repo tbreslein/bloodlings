@@ -1,0 +1,47 @@
+// Exercise 0068: Recursive types
+//
+// An enum can hold itself through `Box` (or a `Vec`). Recursive enum cells are
+// uniquely owned, so evaluating a tree consumes it: take the parameter with
+// `move`, match with `match move`, and take the children out of their boxes
+// with `.take()`.
+//
+// Implement `eval` for this tiny expression tree.
+//
+// HINT: In the `Add` arm, bind `(a, b)`, then take the child expressions out
+// with `let ea = ...`? Use:
+//   let a2 = a
+//   let b2 = b
+//   eval(a2.take()) + eval(b2.take())
+// HINT: `eval` takes `move e: Expr`; tests call `eval(move tree)`.
+
+namespace recursive_types
+
+pub enum Expr {
+    Num(u64)
+    Add(Box<Expr>, Box<Expr>)
+}
+
+pub fn eval(move e: Expr) -> u64 {
+    match move e {
+        Expr.Num(n) => n * 0,
+        Expr.Add(a, b) => {
+            let a2 = a
+            let b2 = b
+            let _ = a2.take()
+            let _ = b2.take()
+            0
+        }
+    }
+}
+
+test "evaluates a single number" {
+    assert eval(Expr.Num(7)) == 7
+}
+
+test "evaluates nested additions" {
+    let left = Expr.Add(Box.new(Expr.Num(2)), Box.new(Expr.Num(3)))
+    let tree = Expr.Add(Box.new(left), Box.new(Expr.Num(4)))
+    assert eval(move tree) == 9
+}
+
+// I AM NOT DONE

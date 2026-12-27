@@ -1,0 +1,33 @@
+// Exercise 0017: if ... is
+//
+// `if x is .Some(v)` tests a pattern and binds its payload to `v` in the
+// true branch. Patterns can also list alternatives with `|`.
+//
+// Implement both functions.
+//
+// HINT: `if x is .Some(v) { v } else { 0 }` returns the value inside Some.
+// HINT: `x is .Some(0) | .Some(1)` is true when `x` is Some(0) or Some(1).
+
+namespace if_is
+
+pub fn unwrap_or_zero(x: Option<u64>) -> u64 {
+    0
+}
+
+pub fn is_tiny(x: Option<u64>) -> bool {
+    false
+}
+
+test "extracts Some and defaults None" {
+    assert unwrap_or_zero(.Some(7)) == 7
+    assert unwrap_or_zero(.None) == 0
+}
+
+test "matches alternative literal patterns" {
+    assert is_tiny(.Some(0))
+    assert is_tiny(.Some(1))
+    assert !is_tiny(.Some(2))
+    assert !is_tiny(.None)
+}
+
+// I AM NOT DONE

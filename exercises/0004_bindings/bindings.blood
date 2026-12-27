@@ -1,0 +1,22 @@
+// Exercise 0004: Bindings
+//
+// `let` creates a binding with a type annotation. Blood bindings are mutable
+// by default: there is no `let mut`.
+//
+// Give `total` the value 4 before `counter` returns it.
+//
+// HINT: Assign to a binding with `total = 4`.
+// HINT: Do not add `mut`; `let total: u64 = 1` is already mutable.
+
+namespace bindings
+
+pub fn counter() -> u64 {
+    let total: u64 = 1
+    total
+}
+
+test "a let binding can be reassigned" {
+    assert counter() == 4
+}
+
+// I AM NOT DONE

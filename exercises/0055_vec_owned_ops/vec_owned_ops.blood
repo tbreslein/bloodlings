@@ -1,0 +1,56 @@
+// Exercise 0055: Vec owned operations
+//
+// `v.take(i)` moves the old value out and leaves the default (0 for `u64`).
+// `v.replace(i, value)` swaps a new value in and returns the old one.
+// `v.swap_remove(i)` removes an item by swapping the last one into its place.
+// `v.truncate(n)` keeps only the first `n` items.
+//
+// The first three fail `NotFound` when `i` is out of range.
+//
+// HINT: Use `v.take(1)?`, `v.replace(1, value)?`, and `v.swap_remove(1)?`.
+// HINT: `v.truncate(2)` shortens the vector in place.
+
+namespace vec_owned_ops
+
+pub fn take_second(mut v: Vec<u64>) -> u64 fails { NotFound } {
+    0
+}
+
+pub fn replace_second(mut v: Vec<u64>, value: u64) -> u64 fails { NotFound } {
+    0
+}
+
+pub fn remove_second(mut v: Vec<u64>) -> u64 fails { NotFound } {
+    0
+}
+
+pub fn keep_first_two(mut v: Vec<u64>) {
+}
+
+test "take leaves the default value behind" {
+    let v: Vec<u64> = [10, 20, 30]
+    assert take_second(mut v)? == 20
+    assert v.len() == 3
+    assert v[0] == 10 && v[1] == 0 && v[2] == 30
+}
+
+test "replace swaps in a new value" {
+    let v: Vec<u64> = [10, 20, 30]
+    assert replace_second(mut v, 99)? == 20
+    assert v[1] == 99
+}
+
+test "swap_remove moves the last item into the hole" {
+    let v: Vec<u64> = [10, 20, 30]
+    assert remove_second(mut v)? == 20
+    assert v.len() == 2
+    assert v[0] == 10 && v[1] == 30
+}
+
+test "truncate keeps a prefix" {
+    let v: Vec<u64> = [10, 20, 30]
+    keep_first_two(mut v)
+    assert v.len() == 2 && v[0] == 10 && v[1] == 20
+}
+
+// I AM NOT DONE

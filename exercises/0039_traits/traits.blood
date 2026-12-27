@@ -1,0 +1,36 @@
+// Exercise 0039: Traits
+//
+// A `trait` declares operations that types can provide. Write
+// `impl Trait for Type { ... }` to supply the method bodies. Calling the
+// method uses dot syntax, like `d.size()`.
+//
+// Finish `Size` for `Dog` so `size()` returns the dog's age.
+//
+// HINT: Inside the impl, the receiver is `x: Dog`; return `x.age`.
+
+namespace traits
+
+pub trait Size {
+    fn size(x: Self) -> u64;
+}
+
+pub struct Dog {
+    age: u64
+}
+
+impl Size for Dog {
+    fn size(x: Dog) -> u64 {
+        0
+    }
+}
+
+test "the trait method returns the age" {
+    let d = Dog { age: 4 }
+    assert d.size() == 4
+}
+
+test "works for another dog" {
+    assert Dog { age: 9 }.size() == 9
+}
+
+// I AM NOT DONE

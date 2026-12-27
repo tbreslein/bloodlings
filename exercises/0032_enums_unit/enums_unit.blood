@@ -1,0 +1,30 @@
+// Exercise 0032: Unit enums
+//
+// An enum lists alternatives, called variants. A unit variant carries no
+// data: `Traffic.Red` or, when the type is known, `.Red`.
+//
+// Make `wait` return how many seconds each light stays on:
+//   Red -> 30, Yellow -> 5, Green -> 0
+//
+// HINT: Use `match light { .Red => 30, .Yellow => 5, .Green => 0 }`.
+
+namespace enums_unit
+
+@derive(Eq)
+pub enum Traffic {
+    Red
+    Yellow
+    Green
+}
+
+pub fn wait(light: Traffic) -> u64 {
+    0
+}
+
+test "each light has its own wait time" {
+    assert wait(.Red) == 30
+    assert wait(.Yellow) == 5
+    assert wait(.Green) == 0
+}
+
+// I AM NOT DONE

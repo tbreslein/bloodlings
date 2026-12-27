@@ -1,0 +1,27 @@
+// Exercise 0050: Zero-argument closures
+//
+// A closure with no parameters has type `() -> R` and is written
+// `{ => expression }` in argument position. A trailing zero-argument closure
+// keeps its parentheses: `call_zero() { ... }`.
+//
+// Implement `call_zero` so it calls `f`.
+//
+// HINT: The body is `f()`.
+// HINT: `{ => n * 2 }` is a zero-arg closure that captures `n`.
+
+namespace zero_arg_closures
+
+pub fn call_zero(f: () -> u64) -> u64 {
+    0
+}
+
+test "argument form zero-arg closure" {
+    let n = 21
+    assert call_zero({ => n * 2 }) == 42
+}
+
+test "trailing zero-arg closure" {
+    assert call_zero() { 20 + 22 } == 42
+}
+
+// I AM NOT DONE

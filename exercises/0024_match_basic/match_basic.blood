@@ -1,0 +1,30 @@
+// Exercise 0024: match on enums
+//
+// `match` picks one arm by pattern. It must cover every variant of the
+// matched enum. Arms use `.Variant` when the matched type is known.
+//
+// Make `next` advance Red -> Yellow -> Green -> Red.
+// (`@derive(Eq)` is already present so the tests can compare with `==`.)
+//
+// HINT: `match s { .Red => .Yellow, .Yellow => .Green, .Green => .Red }`.
+
+namespace match_basic
+
+@derive(Eq)
+pub enum Signal {
+    Red
+    Yellow
+    Green
+}
+
+pub fn next(s: Signal) -> Signal {
+    .Red
+}
+
+test "advances through each signal" {
+    assert next(.Red) == .Yellow
+    assert next(.Yellow) == .Green
+    assert next(.Green) == .Red
+}
+
+// I AM NOT DONE

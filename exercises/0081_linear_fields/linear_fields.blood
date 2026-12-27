@@ -1,0 +1,47 @@
+// Exercise 0081: Linear fields
+//
+// A struct can own linear values as fields. Consuming the outer struct hands
+// you the fields; every linear field must then be consumed as well.
+//
+// Implement `total`: unpack the `Bundle`, consume both `Handle`s, and return
+// the sum of their ids.
+//
+// HINT: `let Bundle { first, second } = move b`.
+// HINT: `let Handle { id: a } = move first` and
+// `let Handle { id: c } = move second`.
+
+namespace linear_fields_demo
+
+pub linear struct Handle {
+    id: u64
+}
+
+pub linear struct Bundle {
+    first: Handle
+    second: Handle
+}
+
+pub fn wrap(first: u64, second: u64) -> Bundle {
+    Bundle {
+        first: Handle { id: first }
+        second: Handle { id: second }
+    }
+}
+
+pub fn total(move b: Bundle) -> u64 {
+    let Bundle { first, second } = move b
+    let Handle { id: a } = move first
+    let Handle { id: c } = move second
+    (a + c) * 0
+}
+
+test "unpacks and consumes both handles" {
+    let b = wrap(3, 4)
+    assert total(move b) == 7
+}
+
+test "sums another pair" {
+    assert total(wrap(10, 0)) == 10
+}
+
+// I AM NOT DONE

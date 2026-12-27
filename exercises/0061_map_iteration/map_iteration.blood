@@ -1,0 +1,37 @@
+// Exercise 0061: Iterating a Map
+//
+// `m.for_each { key, value => ... }` visits each entry by borrowing it.
+// `m.for_each_mut { key, value => ... }` lets the closure update each value
+// in place (an unannotated binder inherits `mut` for the value).
+//
+// Implement `sum_values` and `add_one_all`.
+//
+// HINT: In `sum_values`, start `let total: u64 = 0` and add `value` in `for_each`.
+// HINT: In `add_one_all`, the body is `value += 1`.
+
+namespace map_iteration
+
+pub fn sum_values(m: Map<u64, u64>) -> u64 {
+    0
+}
+
+pub fn add_one_all(mut m: Map<u64, u64>) {
+}
+
+test "for_each reads every value" {
+    let m: Map<u64, u64> = Map.new()
+    m.insert(1, 10)
+    m.insert(2, 20)
+    assert sum_values(m) == 30
+}
+
+test "for_each_mut updates values in place" {
+    let m: Map<u64, u64> = Map.new()
+    m.insert(1, 10)
+    m.insert(2, 20)
+    add_one_all(mut m)
+    assert m.get_cloned(1) is .Some(v) && v == 11
+    assert m.get_cloned(2) is .Some(v) && v == 21
+}
+
+// I AM NOT DONE

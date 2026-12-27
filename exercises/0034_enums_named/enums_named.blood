@@ -1,0 +1,39 @@
+// Exercise 0034: Named enum variants
+//
+// A variant with several named fields uses braces in construction and in
+// patterns: `Event.Click { x: 10, y: 20 }` and `.Click { x, .. }`. The `..`
+// ignores fields you do not name. Unit variants take no braces.
+//
+// Implement `primary`:
+//   Click -> its x
+//   Key   -> its code
+//   Tick  -> 0
+//
+// HINT: Use `.Click { x, .. } => x`, `.Key { code, .. } => code`,
+// `.Tick => 0`.
+
+namespace enums_named
+
+pub enum Event {
+    Click { x: u64, y: u64 }
+    Key { code: u64, shift: bool }
+    Tick
+}
+
+pub fn primary(e: Event) -> u64 {
+    0
+}
+
+test "reads one field from a named variant" {
+    assert primary(Event.Click { x: 10, y: 20 }) == 10
+}
+
+test "rest pattern ignores unused fields" {
+    assert primary(Event.Key { code: 65, shift: true }) == 65
+}
+
+test "unit variant matches directly" {
+    assert primary(Event.Tick) == 0
+}
+
+// I AM NOT DONE

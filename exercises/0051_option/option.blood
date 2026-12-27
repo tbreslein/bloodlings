@@ -1,0 +1,49 @@
+// Exercise 0051: Option
+//
+// `Option<T>` is either `.Some(value)` or `.None`. It has helper methods:
+// `.unwrap_or(default)` returns the value or a fallback, `.is_some()` / `.is_none()`
+// test presence, and `.map { move v => ... }` transforms the value inside.
+//
+// Implement the four functions.
+//
+// HINT: `x.unwrap_or(0)`.
+// HINT: `x.map { move v => v * 2 }`.
+// HINT: `x.is_some()` and `x.is_none()`.
+
+namespace option_basics
+
+pub fn or_zero(x: Option<u64>) -> u64 {
+    0
+}
+
+pub fn doubled(x: Option<u64>) -> Option<u64> {
+    .None
+}
+
+pub fn present(x: Option<u64>) -> bool {
+    false
+}
+
+pub fn absent(x: Option<u64>) -> bool {
+    false
+}
+
+test "unwrap_or supplies a default" {
+    assert or_zero(.Some(5)) == 5
+    assert or_zero(.None) == 0
+}
+
+test "map transforms a Some and leaves None alone" {
+    let d = doubled(.Some(4))
+    assert d is .Some(v) && v == 8
+    assert doubled(.None) is .None
+}
+
+test "is_some and is_none test presence" {
+    assert present(.Some(1))
+    assert !present(.None)
+    assert absent(.None)
+    assert !absent(.Some(1))
+}
+
+// I AM NOT DONE

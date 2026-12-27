@@ -1,0 +1,62 @@
+// Exercise 0057: Filtering and searching a Vec
+//
+// `v.filter { x => ... }` builds a new Vec of items that match.
+// `v.retain { x => ... }` keeps matching items in place.
+// `v.any { x => ... }` and `v.find { x => ... }` search for a match.
+// `v.for_each { x => ... }` visits each item for its side effects.
+//
+// Implement the five functions.
+//
+// HINT: `v.filter { x => x % 2 == 0 }`.
+// HINT: `v.retain { x => x >= 10 }`.
+// HINT: `v.find { x => x > limit }` returns an `Option<u64>`.
+// HINT: In `for_each`, declare `let total: u64 = 0` and add `x` to it.
+
+namespace vec_filter
+
+pub fn evens(v: Vec<u64>) -> Vec<u64> {
+    Vec.new()
+}
+
+pub fn drop_below_ten(mut v: Vec<u64>) {
+}
+
+pub fn has_over(v: Vec<u64>, limit: u64) -> bool {
+    false
+}
+
+pub fn first_over(v: Vec<u64>, limit: u64) -> Option<u64> {
+    .None
+}
+
+pub fn sum_each(v: Vec<u64>) -> u64 {
+    0
+}
+
+test "filter keeps matching items in a new Vec" {
+    let v: Vec<u64> = [1, 2, 3, 4, 5, 6]
+    let kept = evens(v)
+    assert kept.len() == 3 && kept[0] == 2 && kept[2] == 6
+}
+
+test "retain removes non-matching items in place" {
+    let v: Vec<u64> = [4, 10, 7, 12]
+    drop_below_ten(mut v)
+    assert v.len() == 2 && v[0] == 10 && v[1] == 12
+}
+
+test "any and find search for a match" {
+    let v: Vec<u64> = [1, 5, 9, 12]
+    assert has_over(v, 10)
+    assert !has_over(v, 12)
+    let hit = first_over(v, 6)
+    assert hit is .Some(x) && x == 9
+    assert first_over(v, 99) is .None
+}
+
+test "for_each visits every item" {
+    let v: Vec<u64> = [2, 4, 6]
+    assert sum_each(v) == 12
+}
+
+// I AM NOT DONE

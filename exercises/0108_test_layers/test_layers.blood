@@ -1,0 +1,51 @@
+// Exercise 0108: Standard test layers
+//
+// Tests use in-memory layers instead of touching the machine:
+//   provide { std.sys.Clock.Fixed }  - a clock fixed at zero
+//   provide { std.sys.Stdio.Capture } - captures writes and feeds input
+//   provide { std.sys.MemFs }        - an in-memory filesystem
+// Each `provide` starts fresh state.
+//
+// Implement the three functions.
+//
+// HINT: `deadline`: `std.sys.Clock.now() + 10`.
+// HINT: `shout`: `std.sys.Stdio.write_out("$text!\n")?` then return
+// `text.len()`.
+// HINT: `round_trip`: `std.sys.write_text("/note.txt", text)?` then
+// `std.sys.Fs.read_text("/note.txt")?`.
+
+namespace test_layers_demo
+
+pub fn deadline() -> u64 needs { std.sys.Clock } {
+    0
+}
+
+pub fn shout(text: str) -> u64 needs { std.sys.Stdio } fails { std.sys.IoError } {
+    0
+}
+
+pub fn round_trip(text: str) -> str needs { std.sys.Fs } fails { std.sys.IoError, std.Malformed } {
+    ""
+}
+
+test "a fixed clock starts at zero" {
+    provide { std.sys.Clock.Fixed } {
+        assert deadline() == 10
+    }
+}
+
+test "captured stdout records what was written" {
+    provide { std.sys.Stdio.Capture } {
+        assert shout("hi")? == 2
+        assert std.sys.Stdio.Capture.stdout_text()? == "hi!\n"
+    }
+}
+
+test "a memory filesystem starts empty" {
+    provide { std.sys.MemFs } {
+        assert round_trip("hi")? == "hi"
+        assert std.sys.Fs.read_text("/note.txt")? == "hi"
+    }
+}
+
+// I AM NOT DONE

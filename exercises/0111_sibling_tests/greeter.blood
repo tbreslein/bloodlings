@@ -1,0 +1,23 @@
+// Exercise 0111: Sibling test files
+//
+// Tests can live in a sibling file named `foobar_tests.blood` next to
+// `foobar.blood`. Running `blood test foobar.blood` also runs the sibling
+// tests, and those tests can call private helpers in the same namespace and
+// package.
+//
+// Implement the private helper `twice` so both sibling tests pass.
+//
+// HINT: `twice(n)` should be `n * 2` (a single return expression).
+// HINT: The tests are in `exercises/0111_sibling_tests/greeter_tests.blood`.
+
+namespace sibling_tests_demo
+
+priv fn twice(n: u64) -> u64 {
+    0
+}
+
+pub fn quadruple(n: u64) -> u64 {
+    twice(twice(n))
+}
+
+// I AM NOT DONE

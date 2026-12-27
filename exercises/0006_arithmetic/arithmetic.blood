@@ -1,0 +1,37 @@
+// Exercise 0006: Arithmetic
+//
+// Blood has `+`, `-`, `*`, `/` and `%`. Multiplication and division happen
+// before addition. Integer division truncates toward zero.
+//
+// Implement the three functions.
+//
+// HINT: In `a + b * 2`, `b * 2` is computed first.
+// HINT: `17 % 5` is the remainder 2; `7 / 2` is 3 for integers.
+
+namespace arithmetic
+
+pub fn precedence(a: u64, b: u64) -> u64 {
+    0
+}
+
+pub fn remainder(a: u64, b: u64) -> u64 {
+    0
+}
+
+pub fn division(a: u64, b: u64) -> u64 {
+    0
+}
+
+test "multiplication happens before addition" {
+    assert precedence(2, 3) == 8
+}
+
+test "remainder of integer division" {
+    assert remainder(17, 5) == 2
+}
+
+test "division truncates toward zero" {
+    assert division(7, 2) == 3
+}
+
+// I AM NOT DONE

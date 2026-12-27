@@ -1,0 +1,23 @@
+// Exercise 0112: Seeded tests
+//
+// A test declared with `(seed: u64)` runs once for each seed from 0 through 7.
+// Failures report which seed failed. This makes small property tests easy
+// without writing the loop yourself.
+//
+// Implement `clamp(n, high)` so it returns `n` when `n <= high` and `high`
+// otherwise. With the buggy identity version, the seeded test fails for the
+// larger seeds.
+//
+// HINT: `if n > high { high } else { n }`.
+
+namespace seeded_tests_demo
+
+pub fn clamp(n: u64, high: u64) -> u64 {
+    n
+}
+
+test "clamp stays at or under the bound for every seed" (seed: u64) {
+    assert clamp(seed * 20, 100) <= 100
+}
+
+// I AM NOT DONE

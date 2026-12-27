@@ -1,0 +1,38 @@
+// Exercise 0085: Error structs and fails
+//
+// A function lists the failures it can raise in `fails { E }`. `fail E { .. }`
+// raises one; `?` propagates a call's failure; `try f()` turns a call into a
+// `Result` you can inspect. An error type is a plain struct.
+//
+// Implement `checked`: return `n` when `n <= 100`, otherwise fail with
+// `TooBig { n }`.
+//
+// HINT: `if n > 100 { fail TooBig { n } } else { n }`.
+// HINT: Inside a test, `checked(50)?` passes through the failure machinery
+// and `try checked(200)` returns a `Result`.
+
+namespace error_struct_demo
+
+pub struct TooBig {
+    n: u64
+}
+
+pub fn checked(n: u64) -> u64 fails { TooBig } {
+    0
+}
+
+test "valid values are returned" {
+    assert checked(0)? == 0
+    assert checked(50)? == 50
+    assert checked(100)? == 100
+}
+
+test "too big values fail with their number" {
+    let result = try checked(200)
+    assert match result {
+        .Ok(_) => false,
+        .Err(TooBig { n }) => n == 200,
+    }
+}
+
+// I AM NOT DONE

@@ -1,0 +1,28 @@
+// Exercise 0092: defer
+//
+// `defer action` runs `action` when the scope exits. Multiple defers run in
+// reverse order (last registered, first run): LIFO. The body runs first, then
+// the defers.
+//
+// Implement `record` so the caller's log receives `0` from the body, then `2`,
+// then `1` (register `defer out.push(1)` first and `defer out.push(2)` second).
+//
+// HINT: Write:
+//   defer out.push(1)
+//   defer out.push(2)
+//   out.push(0)
+
+namespace defer_demo
+
+pub fn record(mut out: Vec<u64>) {
+    out.push(0)
+}
+
+test "defers run last in, first out after the body" {
+    let out: Vec<u64> = []
+    record(mut out)
+    assert out.len() == 3
+    assert out[0] == 0 && out[1] == 2 && out[2] == 1
+}
+
+// I AM NOT DONE

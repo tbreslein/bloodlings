@@ -1,0 +1,58 @@
+// Exercise 0060: Set
+//
+// `Set` stores unique values. `.insert(x)` returns `true` when `x` was new,
+// `.remove(x)` returns `true` when it was present, `.contains(x)` tests, and
+// `.items_view()` iterates the values.
+//
+// Implement the five functions.
+//
+// HINT: `s.insert(x)`, `s.contains(x)`, `s.remove(x)`, `s.len()`.
+// HINT: Use `for x in s.items_view() { total += x }` in `sum_items`.
+
+namespace set_basics
+
+pub fn add(mut s: Set<u64>, x: u64) -> bool {
+    false
+}
+
+pub fn has(s: Set<u64>, x: u64) -> bool {
+    false
+}
+
+pub fn drop_value(mut s: Set<u64>, x: u64) -> bool {
+    false
+}
+
+pub fn count(s: Set<u64>) -> u64 {
+    0
+}
+
+pub fn sum_items(s: Set<u64>) -> u64 {
+    0
+}
+
+test "insert reports whether the value was new" {
+    let s: Set<u64> = Set.new()
+    assert add(mut s, 5)
+    assert !add(mut s, 5)
+    assert count(s) == 1
+}
+
+test "contains and remove" {
+    let s: Set<u64> = Set.new()
+    assert add(mut s, 5)
+    assert has(s, 5)
+    assert drop_value(mut s, 5)
+    assert !has(s, 5)
+    assert !drop_value(mut s, 5)
+}
+
+test "items_view iterates stored values" {
+    let s: Set<u64> = Set.new()
+    assert add(mut s, 2)
+    assert add(mut s, 3)
+    assert !add(mut s, 2)
+    assert sum_items(s) == 5
+}
+
+// I AM NOT DONE

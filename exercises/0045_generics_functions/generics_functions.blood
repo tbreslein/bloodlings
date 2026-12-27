@@ -1,0 +1,33 @@
+// Exercise 0045: Generic functions
+//
+// A generic function takes a type parameter: `fn first<T>(a: T, b: T) -> T`.
+// The caller's argument types fill `T` automatically, or can be written
+// explicitly as `first<u64>(1, 2)`.
+//
+// Make `first` return its first argument.
+//
+// HINT: The body should evaluate to `a`. Right now it returns `b`.
+// HINT: `T: Copy` lets the body return a copied value from a borrowed
+// parameter; keep the bound.
+
+namespace generics_functions
+
+pub fn first<T: Copy>(a: T, b: T) -> T {
+    b
+}
+
+test "infers the type from annotated locals" {
+    let a: u64 = 10
+    let b: u64 = 20
+    assert first(a, b) == 10
+}
+
+test "accepts an explicit type argument" {
+    assert first<u64>(1, 2) == 1
+}
+
+test "works with other copy types" {
+    assert first<bool>(true, false) == true
+}
+
+// I AM NOT DONE

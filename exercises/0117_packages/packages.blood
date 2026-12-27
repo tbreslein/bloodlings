@@ -1,0 +1,33 @@
+// Exercise 0117: The package manifest
+//
+// `package.blood` names a package and configures it. Common fields include
+// `name`, `version`, `entry` (the default `main`), `caps` (allowed host
+// capabilities), `deps` (`Dep { name: "csv", source: .Blood }` and friends,
+// added with `blood pkg add NAME`), and `ffi` (`Ffi { symbols: [...] }` for
+// native symbols). This repository already has a `package.blood` with FFI
+// symbols for the FFI exercises.
+//
+// Edit the root `package.blood` to declare `version: "0.1.0"`. A report tool
+// reads the manifest at run time to check its fields.
+//
+// HINT: Add the line `version: "0.1.0"` inside the `Package { ... }` block.
+
+namespace packages_demo
+
+test "the manifest declares the package name and version" {
+    provide { std.sys.Host } {
+        let text = std.sys.Fs.read_text("package.blood")?
+        assert text.contains("name: \"bloodlings\"")
+        assert text.contains("version: \"0.1.0\"")
+    }
+}
+
+test "the manifest keeps FFI symbols for the FFI exercises" {
+    provide { std.sys.Host } {
+        let text = std.sys.Fs.read_text("package.blood")?
+        assert text.contains("ffi: Ffi")
+        assert text.contains("\"abs\"")
+    }
+}
+
+// I AM NOT DONE

@@ -1,0 +1,37 @@
+// Exercise 0075: Borrowed views and clones
+//
+// `v.get_view(i)` returns `Option<view u64>` without cloning; while that view
+// is live, writing to the same `Vec` is refused (`live_view`). `v.get_cloned(i)`
+// returns an owned `Option<u64>` copy instead.
+//
+// Implement `first_doubled` using `get_view` and `first_doubled_owned` using
+// `get_cloned`.
+//
+// HINT: `if v.get_view(0) is .Some(x) { x * 2 } else { 0 }`.
+// HINT: `if v.get_cloned(0) is .Some(x) { x * 2 } else { 0 }`.
+
+namespace get_view_live
+
+pub fn first_doubled(v: Vec<u64>) -> u64 {
+    0
+}
+
+pub fn first_doubled_owned(v: Vec<u64>) -> u64 {
+    0
+}
+
+test "get_view reads through a borrow" {
+    let v: Vec<u64> = [3, 4]
+    assert first_doubled(v) == 6
+    let empty: Vec<u64> = []
+    assert first_doubled(empty) == 0
+}
+
+test "get_cloned reads an owned copy" {
+    let v: Vec<u64> = [3, 4]
+    assert first_doubled_owned(v) == 6
+    let empty: Vec<u64> = []
+    assert first_doubled_owned(empty) == 0
+}
+
+// I AM NOT DONE

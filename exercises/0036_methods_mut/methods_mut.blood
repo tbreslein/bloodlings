@@ -1,0 +1,33 @@
+// Exercise 0036: Methods with a mut receiver
+//
+// `mut c: Counter` takes an exclusive borrow so the method can write to the
+// receiver. A dot call supplies that `mut` automatically; the local does not
+// need any extra keyword.
+//
+// Implement `Counter.bump` so each call adds 1 to `count`.
+//
+// HINT: The body is `c.count += 1`. Calling `c.bump()` twice gives 2.
+
+namespace methods_mut
+
+pub struct Counter {
+    count: u64
+}
+
+pub fn Counter.bump(mut c: Counter) {
+}
+
+test "each call increments the counter" {
+    let c = Counter { count: 0 }
+    c.bump()
+    c.bump()
+    assert c.count == 2
+}
+
+test "starts from the existing value" {
+    let c = Counter { count: 10 }
+    c.bump()
+    assert c.count == 11
+}
+
+// I AM NOT DONE

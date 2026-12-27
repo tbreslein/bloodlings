@@ -1,0 +1,55 @@
+// Exercise 0086: Error enums
+//
+// An error type can be an enum with several variants, and each variant can
+// carry data. `fail .Variant { .. }` infers the enum type from the function's
+// `fails` row.
+//
+// Implement `check_age`:
+//   age == 0       -> fail .Empty
+//   age < 18       -> fail .TooYoung { age }
+//   age > 120      -> fail .TooOld { age }
+//   otherwise      -> return age
+//
+// HINT: Match the cases in order with `if` and use `fail .Empty`,
+// `fail .TooYoung { age }`, and `fail .TooOld { age }`.
+
+namespace error_enum_demo
+
+pub enum AgeError {
+    Empty
+    TooYoung { age: u64 }
+    TooOld { age: u64 }
+}
+
+pub fn check_age(age: u64) -> u64 fails { AgeError } {
+    0
+}
+
+test "ages in range pass" {
+    assert check_age(18)? == 18
+    assert check_age(30)? == 30
+    assert check_age(120)? == 120
+}
+
+test "each bad age raises its variant" {
+    let empty = try check_age(0)
+    assert match empty {
+        .Ok(_) => false,
+        .Err(AgeError.Empty) => true,
+        _ => false,
+    }
+    let young = try check_age(10)
+    assert match young {
+        .Ok(_) => false,
+        .Err(AgeError.TooYoung { age }) => age == 10,
+        _ => false,
+    }
+    let old = try check_age(130)
+    assert match old {
+        .Ok(_) => false,
+        .Err(AgeError.TooOld { age }) => age == 130,
+        _ => false,
+    }
+}
+
+// I AM NOT DONE

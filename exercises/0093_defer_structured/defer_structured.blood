@@ -1,0 +1,45 @@
+// Exercise 0093: defer on returns and breaks
+//
+// Defers run on every structured exit: fallthrough, `return`, `?`, `fail`,
+// `break`, and `continue`. (A trap skips user defers, so never rely on a defer
+// for a trap path.)
+//
+// Implement `return_path`:
+//   register `defer out.push(9)`
+//   if `stop` is true, return immediately
+//   otherwise push 1
+// Implement `break_path`: in `for i in 0..3`, register `defer out.push(100)`,
+// push `i`, and break when `i == 1`.
+//
+// HINT: The defers still execute on the early return and on break.
+
+namespace defer_structured_demo
+
+pub fn return_path(mut out: Vec<u64>, stop: bool) {
+    out.push(0)
+}
+
+pub fn break_path(mut out: Vec<u64>) {
+    out.push(0)
+}
+
+test "defer runs on an early return" {
+    let a: Vec<u64> = []
+    return_path(mut a, true)
+    assert a.len() == 1 && a[0] == 9
+}
+
+test "defer runs on a normal fallthrough" {
+    let b: Vec<u64> = []
+    return_path(mut b, false)
+    assert b.len() == 2 && b[0] == 1 && b[1] == 9
+}
+
+test "defer runs on break at the end of each loop iteration" {
+    let c: Vec<u64> = []
+    break_path(mut c)
+    assert c.len() == 4
+    assert c[0] == 0 && c[1] == 100 && c[2] == 1 && c[3] == 100
+}
+
+// I AM NOT DONE

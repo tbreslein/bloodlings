@@ -1,0 +1,35 @@
+// Exercise 0098: Declaring a service
+//
+// A `service` names operations without choosing an implementation. A function
+// that calls one lists the service in `needs { Service }`. The implementation
+// is supplied at a root (a test or `main`) with `provide`.
+//
+// Implement `current` to call `Number.value()`.
+//
+// HINT: The body is `Number.value()`.
+// HINT: The service has a default layer, so `main` could call `current()`
+// without writing `provide`; the test provides `Number.One` explicitly.
+
+namespace service_declare_demo
+
+pub service Number default Number.One {
+    fn value() -> u64;
+}
+
+pub layer Number.One: Number {
+    fn value() -> u64 {
+        1
+    }
+}
+
+pub fn current() -> u64 needs { Number } {
+    0
+}
+
+test "calls a service operation through needs" {
+    provide { Number.One } {
+        assert current() == 1
+    }
+}
+
+// I AM NOT DONE

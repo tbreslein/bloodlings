@@ -1,0 +1,28 @@
+// Exercise 0014: Functions
+//
+// A function declares its parameters with types and its result after `->`.
+// Its body is one expression; the last expression is the returned value.
+//
+// Implement `area`, which returns the area of a rectangle.
+//
+// HINT: Multiply `width` by `height` as the final expression.
+
+namespace functions
+
+pub fn area(width: u64, height: u64) -> u64 {
+    0
+}
+
+test "area of a rectangle" {
+    assert area(3, 4) == 12
+}
+
+test "area with a zero side" {
+    assert area(0, 9) == 0
+}
+
+test "area of a square" {
+    assert area(5, 5) == 25
+}
+
+// I AM NOT DONE

@@ -1,0 +1,29 @@
+// Exercise 0120: Scoped tasks with fork
+//
+// Task code declares `needs { std.tasks.Tasks }`. `scope { ... }` joins all
+// tasks forked inside it. `fork { expr }` returns a linear task handle;
+// `job.join_ok()` consumes the handle and returns `expr`'s value. Tests run on
+// `std.tasks.Tasks.Deterministic`.
+//
+// Implement `doubled_in_task` so it computes `x * 2` inside a forked task.
+//
+// HINT:
+//   scope {
+//       let job = fork { x * 2 }
+//       job.join_ok()
+//   }
+
+namespace concurrency_fork_demo
+
+pub fn doubled_in_task(x: u64) -> u64 needs { std.tasks.Tasks } {
+    0
+}
+
+test "fork runs work and join_ok returns its value" {
+    provide { std.tasks.Tasks.Deterministic } {
+        assert doubled_in_task(21) == 42
+        assert doubled_in_task(0) == 0
+    }
+}
+
+// I AM NOT DONE

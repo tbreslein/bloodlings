@@ -1,0 +1,55 @@
+// Exercise 0110: Layer cleanup
+//
+// A layer body can hold `let` state, linear values, and `defer` / `errdefer`
+// cleanup actions. They run when the `provide` frame that built the layer is
+// dropped, in reverse order.
+//
+// The layer already releases its linear `Marker`. Add `defer note_close()`
+// so that leaving the inner `provide` writes `"closed\n"` to the captured
+// stdout.
+//
+// HINT: Add the line `defer note_close()` in `Greeting.Quiet` after the
+// existing `defer release_marker(move marker)`.
+
+namespace layer_cleanup_demo
+
+pub service Greeting {
+    fn hello() -> str;
+}
+
+pub linear struct Marker {
+    id: u64
+}
+
+fn release_marker(move m: Marker) {
+    let Marker { id } = move m
+    let _ = id
+}
+
+priv fn note_close() needs { std.sys.Stdio } {
+    let _ = try {
+        std.sys.Stdio.write_out("closed\n")?
+        true
+    } catch {
+        std.sys.IoError { .. } => false
+    }
+}
+
+pub layer Greeting.Quiet: Greeting needs { std.sys.Stdio } {
+    let marker: Marker = Marker { id: 1 }
+    defer release_marker(move marker)
+    fn hello() -> str {
+        "hello"
+    }
+}
+
+test "layer cleanup runs when its provide block exits" {
+    provide { std.sys.Stdio.Capture } {
+        provide { Greeting.Quiet } {
+            assert Greeting.hello() == "hello"
+        }
+        assert std.sys.Stdio.Capture.stdout_text()? == "closed\n"
+    }
+}
+
+// I AM NOT DONE

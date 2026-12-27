@@ -1,0 +1,28 @@
+// Exercise 0124: Parallel map with Tasks
+//
+// `std.tasks.par_map(items, f)` applies `f` to every item in parallel and
+// returns a `Vec` of results in the original order; it needs
+// `needs { std.tasks.Tasks }`. `std.tasks.par_for` is the side-effecting
+// sibling. Tests pin the scheduler with `std.tasks.Tasks.Deterministic`; in
+// programs `std.tasks.PoolTasks` uses threads.
+//
+// Implement `double_all` with `par_map`.
+//
+// HINT: `std.tasks.par_map(xs, { x => x * 2 })`.
+
+namespace concurrency_tasks_demo
+
+pub fn double_all(xs: [u64]) -> Vec<u64> needs { std.tasks.Tasks } {
+    Vec.new()
+}
+
+test "par_map doubles each item and keeps order" {
+    provide { std.tasks.Tasks.Deterministic } {
+        let input: [u64; 3] = [1, 2, 3]
+        let got = double_all(input)
+        assert got.len() == 3
+        assert got[0] == 2 && got[1] == 4 && got[2] == 6
+    }
+}
+
+// I AM NOT DONE

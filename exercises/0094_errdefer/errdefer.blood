@@ -1,0 +1,43 @@
+// Exercise 0094: errdefer
+//
+// `errdefer action` runs only when the scope exits with a failure. Normal
+// exits skip it. On failure, both `defer` and `errdefer` actions run in reverse
+// registration order.
+//
+// Implement `work`:
+//   `defer out.push(1)`
+//   `errdefer out.push(2)`
+//   push 9
+//   if `fail_it`, `fail Boom {}`
+//
+// HINT: On success the log is [9, 1]; on failure it is [9, 2, 1].
+
+namespace errdefer_demo
+
+@derive(Copy)
+pub struct Boom {}
+
+pub fn work(mut out: Vec<u64>, fail_it: bool) fails { Boom } {
+    out.push(0)
+}
+
+test "success skips errdefer and runs defer" {
+    let ok: Vec<u64> = []
+    work(mut ok, false)?
+    assert ok.len() == 2 && ok[0] == 9 && ok[1] == 1
+}
+
+test "failure runs errdefer before defer" {
+    let bad: Vec<u64> = []
+    let failed = try {
+        work(mut bad, true)?
+        false
+    } catch {
+        Boom { .. } => true
+    }
+    assert failed
+    assert bad.len() == 3
+    assert bad[0] == 9 && bad[1] == 2 && bad[2] == 1
+}
+
+// I AM NOT DONE

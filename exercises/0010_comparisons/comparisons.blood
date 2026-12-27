@@ -1,0 +1,35 @@
+// Exercise 0010: Comparisons
+//
+// Compare values with `==`, `!=`, `<`, `<=`, `>`, and `>=`. Comparisons
+// return `bool`, so they combine with `&&` and `||`.
+//
+// Implement `is_between` (inclusive) and `is_negative`.
+//
+// HINT: `x` is between `low` and `high` when `x >= low && x <= high`.
+// HINT: A signed value is negative when `x < 0`.
+
+namespace comparisons
+
+pub fn is_between(x: u64, low: u64, high: u64) -> bool {
+    false
+}
+
+pub fn is_negative(x: i64) -> bool {
+    false
+}
+
+test "between includes both ends" {
+    assert is_between(5, 1, 10)
+    assert is_between(1, 1, 10)
+    assert is_between(10, 1, 10)
+    assert !is_between(0, 1, 10)
+    assert !is_between(11, 1, 10)
+}
+
+test "negative numbers are less than zero" {
+    assert is_negative(-1)
+    assert !is_negative(0)
+    assert !is_negative(5)
+}
+
+// I AM NOT DONE

@@ -1,0 +1,30 @@
+// Exercise 0122: Mutex across tasks
+//
+// `Shared.new_mutex(value)` makes a shared lock. `.with_mutex { mut v => ... }`
+// runs a closure while holding the lock and writes back changes; it needs
+// `needs { std.tasks.Tasks }` when used with forked tasks. Release the shared
+// handle with `Shared.release_mutex(move handle)`.
+//
+// Implement `add_with_mutex(base, delta)` so a forked task adds `delta` to the
+// shared mutex value and the function returns the final value.
+//
+// HINT: Create `let state = Shared.new_mutex(base)` and release with
+// `defer Shared.release_mutex(move state)`.
+// HINT: In the fork, share a copy, then
+// `copy.with_mutex { mut v => v += delta }`.
+// HINT: After the scope, `state.with_mutex { v => v }` reads the total.
+
+namespace concurrency_mutex_demo
+
+pub fn add_with_mutex(base: u64, delta: u64) -> u64 needs { std.tasks.Tasks } {
+    0
+}
+
+test "a mutex serializes writes from a task" {
+    provide { std.tasks.Tasks.Deterministic } {
+        assert add_with_mutex(10, 5) == 15
+        assert add_with_mutex(0, 0) == 0
+    }
+}
+
+// I AM NOT DONE

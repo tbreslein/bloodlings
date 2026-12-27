@@ -1,0 +1,38 @@
+// Exercise 0118: C layout with @repr(C)
+//
+// `@repr(C)` gives a struct C-compatible field layout: fields keep declaration
+// order and padding aligns each field to its alignment. `std.mem.size_of<T>()`
+// and `std.mem.align_of<T>()` report the layout. (The separate `abi` package
+// can generate C headers from such types.)
+//
+// `Packet` has a `u8` then a `u32`, so it needs 3 padding bytes: size 8,
+// alignment 4. Implement `packet_size` and `packet_align`.
+//
+// HINT: `std.mem.size_of<Packet>()` and `std.mem.align_of<Packet>()`.
+
+namespace repr_layout_demo
+
+@repr(C)
+@derive(Copy, Eq)
+pub struct Packet {
+    tag: u8
+    value: u32
+}
+
+pub fn packet_size() -> u64 {
+    0
+}
+
+pub fn packet_align() -> u64 {
+    0
+}
+
+test "C layout includes padding between fields" {
+    assert packet_size() == 8
+}
+
+test "C layout aligns to the largest field alignment" {
+    assert packet_align() == 4
+}
+
+// I AM NOT DONE

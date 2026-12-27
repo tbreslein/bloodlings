@@ -1,0 +1,29 @@
+// Exercise 0037: Constants
+//
+// `const NAME: Type = value` declares a value fixed at compile time. It can
+// be used anywhere an expression of that type is expected.
+//
+// The shop supports 100 items. Change `MAX_ITEMS` so it is 100 and
+// `at_limit` works for that limit.
+//
+// HINT: Change the value after `=` in `pub const MAX_ITEMS: u64 = ...`.
+
+namespace consts
+
+pub const MAX_ITEMS: u64 = 10
+
+pub fn at_limit(n: u64) -> bool {
+    n >= MAX_ITEMS
+}
+
+test "the limit is one hundred" {
+    assert MAX_ITEMS == 100
+}
+
+test "at_limit compares against the constant" {
+    assert !at_limit(99)
+    assert at_limit(100)
+    assert at_limit(101)
+}
+
+// I AM NOT DONE

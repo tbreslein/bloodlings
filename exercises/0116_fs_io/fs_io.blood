@@ -1,0 +1,37 @@
+// Exercise 0116: File I/O and cleanup
+//
+// `std.path.join(dir, name)` joins a path. `std.sys.write_text(path, text)`
+// writes a file and `std.sys.Fs.read_text(path)` reads it back; both need
+// `std.sys.Fs` and can fail `std.sys.IoError` (`read_text` also `Malformed`).
+// Tests can use `std.sys.MemFs` for an in-memory filesystem, or a real
+// `std.r#test.TempDir` cleaned up with `defer ... close_quiet(move td)`.
+//
+// Implement `save_report` to write `text` to `join(dir, name)` and return what
+// was read back.
+//
+// HINT: `let path = std.path.join(dir, name)`,
+// `std.sys.write_text(path, text)?`, then `std.sys.Fs.read_text(path)?`.
+
+namespace fs_io_demo
+
+pub fn save_report(dir: str, name: str, text: str) -> str needs { std.sys.Fs } fails { std.sys.IoError, std.Malformed } {
+    ""
+}
+
+test "round trip on an in-memory filesystem" {
+    provide { std.sys.MemFs } {
+        assert save_report("/", "note.txt", "hi")? == "hi"
+        assert std.sys.Fs.read_text("/note.txt")? == "hi"
+    }
+}
+
+test "round trip in a real temporary directory" {
+    provide { std.sys.Host } {
+        let td = std.r#test.TempDir.with_prefix("bloodlings")?
+        defer std.r#test.TempDir.close_quiet(move td)
+        let dir = std.r#test.TempDir.path(td)
+        assert save_report(dir, "note.txt", "hello")? == "hello"
+    }
+}
+
+// I AM NOT DONE

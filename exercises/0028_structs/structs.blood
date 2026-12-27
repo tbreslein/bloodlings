@@ -1,0 +1,36 @@
+// Exercise 0028: Structs
+//
+// A `struct` groups named fields. Construct it with `Point { x: 1, y: 2 }`
+// and read fields with `p.x` and `p.y`.
+//
+// Implement `make_point` and `sum`.
+//
+// HINT: Build the point with `Point { x, y }` (or `Point { x: x, y: y }`).
+// HINT: `sum` adds `p.x + p.y`.
+
+namespace structs
+
+pub struct Point {
+    x: u64
+    y: u64
+}
+
+pub fn make_point(x: u64, y: u64) -> Point {
+    Point { x: 0, y: 0 }
+}
+
+pub fn sum(p: Point) -> u64 {
+    0
+}
+
+test "constructs and reads fields" {
+    let p = make_point(3, 4)
+    assert p.x == 3
+    assert p.y == 4
+}
+
+test "reads fields from a parameter" {
+    assert sum(Point { x: 2, y: 5 }) == 7
+}
+
+// I AM NOT DONE

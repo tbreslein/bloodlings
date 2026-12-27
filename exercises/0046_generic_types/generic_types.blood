@@ -1,0 +1,35 @@
+// Exercise 0046: Generic types
+//
+// `struct Pair<T> { first: T, second: T }` defines a type that works for
+// any `T`. `Pair<u64>` and `Pair<bool>` are different concrete types.
+//
+// Make `build` put `first` in `first` and `second` in `second`.
+//
+// HINT: `Pair { first, second }` uses field shorthand.
+// HINT: Once the body moves each argument once, the `: Copy` bound can be
+// removed; the tests still pass.
+
+namespace generic_types
+
+pub struct Pair<T> {
+    first: T
+    second: T
+}
+
+pub fn build<T: Copy>(first: T, second: T) -> Pair<T> {
+    Pair { first: second, second: second }
+}
+
+test "instantiates with u64" {
+    let p: Pair<u64> = build(1, 2)
+    assert p.first == 1
+    assert p.second == 2
+}
+
+test "instantiates with bool" {
+    let q: Pair<bool> = build(true, false)
+    assert q.first == true
+    assert q.second == false
+}
+
+// I AM NOT DONE

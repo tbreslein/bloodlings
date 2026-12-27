@@ -1,0 +1,40 @@
+// Exercise 0008: Conversions
+//
+// There is no `as` cast in Blood. Convert between integer types with
+// `.to_u64()`, `.to_i64()`, `.to_u8()`, and so on.
+//
+// Implement the three conversions.
+//
+// HINT: A `u8` becomes a `u64` with `x.to_u64()`.
+// HINT: A signed `i8` widened with `.to_i64()` keeps its sign, so -1 stays -1.
+// HINT: Narrowing with `.to_u8()` keeps the low 8 bits: 258 becomes 2.
+
+namespace conversions
+
+pub fn widen_u8(x: u8) -> u64 {
+    0
+}
+
+pub fn widen_signed(x: i8) -> i64 {
+    0
+}
+
+pub fn narrow_u64(x: u64) -> u8 {
+    0
+}
+
+test "widens an unsigned byte" {
+    assert widen_u8(200) == 200
+}
+
+test "widening a signed value keeps its sign" {
+    assert widen_signed(-1) == -1
+    assert widen_signed(127) == 127
+}
+
+test "narrowing keeps the low bits" {
+    assert narrow_u64(258) == 2
+    assert narrow_u64(255) == 255
+}
+
+// I AM NOT DONE

@@ -1,0 +1,25 @@
+// Exercise 0007: Compound assignment
+//
+// Compound assignments update a binding in place: `+=`, `-=`, `*=`, `/=`,
+// `%=`, and the bitwise and shift forms.
+//
+// Starting from `n = 2`, do these steps in order and return `n`:
+//   1. add 3
+//   2. multiply by 4
+//   3. subtract 2
+// The result is 18.
+//
+// HINT: Use `n += 3`, `n *= 4`, and `n -= 2` as separate statements.
+
+namespace compound_assignment
+
+pub fn run() -> u64 {
+    let n: u64 = 2
+    n
+}
+
+test "applies each compound assignment in order" {
+    assert run() == 18
+}
+
+// I AM NOT DONE

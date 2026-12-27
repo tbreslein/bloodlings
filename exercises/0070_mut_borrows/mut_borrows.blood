@@ -1,0 +1,34 @@
+// Exercise 0070: Mutable borrows
+//
+// `mut x: T` takes an exclusive borrow so the function can write through it.
+// Scalar call sites repeat `mut` (`bump(mut count)`); dot calls on containers
+// like `v.push(...)` supply the receiver's `mut` automatically.
+//
+// Implement `bump` and `push_twice`.
+//
+// HINT: `bump` does `n += 1`.
+// HINT: `push_twice` calls `v.push(10)` and `v.push(20)`.
+
+namespace mut_borrows
+
+pub fn bump(mut n: u64) {
+}
+
+pub fn push_twice(mut v: Vec<u64>) {
+}
+
+test "a mut parameter writes through the caller's binding" {
+    let count: u64 = 1
+    bump(mut count)
+    bump(mut count)
+    assert count == 3
+}
+
+test "dot calls take the receiver's mut automatically" {
+    let v: Vec<u64> = [5]
+    push_twice(mut v)
+    assert v.len() == 3
+    assert v[0] == 5 && v[1] == 10 && v[2] == 20
+}
+
+// I AM NOT DONE

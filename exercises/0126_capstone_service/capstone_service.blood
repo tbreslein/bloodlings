@@ -1,0 +1,53 @@
+// Exercise 0126: Capstone — a service-backed library
+//
+// Combine services, layers, linear values, and defer. `Backend.Guarded` wraps
+// `Backend`, takes ownership of a linear `Handle`, and releases it when the
+// provide frame exits. Implement `describe` to create a handle and provide
+// `Backend.Real` with `Backend.Guarded(move handle)` around it, returning the
+// service's name.
+//
+// HINT: Create a handle and provide both layers:
+//   let handle = Handle { id: 7 }
+//   provide { Backend.Real, Backend.Guarded(move handle) } { Backend.name() }
+
+namespace capstone_service_demo
+
+pub service Backend {
+    fn name() -> str;
+}
+
+pub layer Backend.Real: Backend {
+    fn name() -> str {
+        "real"
+    }
+}
+
+pub linear struct Handle {
+    id: u64
+}
+
+fn release_handle(move h: Handle) {
+    let Handle { id } = move h
+    let _ = id
+}
+
+pub layer Backend.Guarded(move handle: Handle): Backend needs { Backend } {
+    defer release_handle(move handle)
+    fn name() -> str {
+        "guarded-${Backend.name()}"
+    }
+}
+
+pub fn describe() -> str {
+    ""
+}
+
+test "composes a wrapping layer with a linear resource" {
+    assert describe() == "guarded-real"
+}
+
+test "a fresh handle is released on each call" {
+    assert describe() == "guarded-real"
+}
+
+// I AM NOT DONE

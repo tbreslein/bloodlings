@@ -1,5 +1,5 @@
 {
-  description = "bldiff — Blood Line Diff: a terminal diff reviewer for agentic coding loops";
+  description = "bloodlings — small exercises to learn the Blood programming language";
 
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
@@ -163,7 +163,7 @@
             };
 
             shellHook = ''
-              echo "bldiff dev shell — $(blood --version | head -n 1)"
+              echo "bloodlings dev shell — $(blood --version | head -n 1)"
             '';
           };
         }

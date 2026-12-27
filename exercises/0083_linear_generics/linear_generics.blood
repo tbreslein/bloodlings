@@ -1,0 +1,46 @@
+// Exercise 0083: Linear generics
+//
+// A plain `<T>` bound requires `Discard`, so generic functions reject linear
+// arguments. Write `<T: ?Discard>` to accept both ordinary and linear types;
+// the body must consume or return every linear value.
+//
+// Implement `pair_up` so it returns `(first, second)` in that order. Right now
+// it swaps them.
+//
+// HINT: Return `(first, second)`. Both parameters are consumed by the tuple.
+// HINT: The tests call it with `Handle` (linear) and `u64` (ordinary).
+
+namespace linear_generics_demo
+
+pub linear struct Handle {
+    id: u64
+}
+
+fn make(id: u64) -> Handle {
+    Handle { id }
+}
+
+fn finish(move h: Handle) -> u64 {
+    let Handle { id } = move h
+    id
+}
+
+pub fn pair_up<T: ?Discard>(move first: T, move second: T) -> (T, T) {
+    (second, first)
+}
+
+test "passes linear handles through" {
+    let h1 = make(1)
+    let h2 = make(2)
+    let (a, b) = pair_up(move h1, move h2)
+    let fa = finish(move a)
+    let fb = finish(move b)
+    assert fa == 1 && fb == 2
+}
+
+test "also works for ordinary copy values" {
+    let (x, y) = pair_up<u64>(5, 6)
+    assert x == 5 && y == 6
+}
+
+// I AM NOT DONE

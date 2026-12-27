@@ -1,0 +1,27 @@
+// Exercise 0071: Move parameters
+//
+// `move x: T` takes ownership of the argument. The caller writes `move value`
+// at the call site, and the caller's binding cannot be used afterward.
+//
+// Implement `consume_sum` to add up all the items in the moved vector.
+//
+// HINT: Loop `for x in v` and add each item to `let total: u64 = 0`.
+// HINT: The parameter is consumed; the caller passes `move v`.
+
+namespace move_params
+
+pub fn consume_sum(move v: Vec<u64>) -> u64 {
+    0
+}
+
+test "move takes ownership of the vector" {
+    let v: Vec<u64> = [1, 2, 3, 4]
+    assert consume_sum(move v) == 10
+}
+
+test "move works on another value" {
+    let w: Vec<u64> = [5, 6]
+    assert consume_sum(move w) == 11
+}
+
+// I AM NOT DONE

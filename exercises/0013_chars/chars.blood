@@ -1,0 +1,42 @@
+// Exercise 0013: Character literals
+//
+// Single quotes make an ASCII character literal: `'a'`, `'\n'`, `','`.
+// A character literal takes the integer type of its slot, so it can be used
+// directly as a `u8` or compared with one.
+//
+// Implement the three functions using character literals.
+//
+// HINT: `'\n'` is the newline character; `','` is a comma.
+// HINT: Lowercase ASCII letters are between `'a'` and `'z'`, inclusive.
+
+namespace chars
+
+pub fn newline_byte() -> u8 {
+    0
+}
+
+pub fn comma_byte() -> u8 {
+    0
+}
+
+pub fn is_lower_ascii(c: u8) -> bool {
+    false
+}
+
+test "newline has code 10" {
+    assert newline_byte() == 10
+}
+
+test "comma has code 44" {
+    assert comma_byte() == 44
+}
+
+test "lowercase letters are between a and z" {
+    assert is_lower_ascii('a')
+    assert is_lower_ascii('m')
+    assert is_lower_ascii('z')
+    assert !is_lower_ascii('A')
+    assert !is_lower_ascii('0')
+}
+
+// I AM NOT DONE

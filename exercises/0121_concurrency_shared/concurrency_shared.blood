@@ -1,0 +1,29 @@
+// Exercise 0121: Shared values
+//
+// `Shared<T>` is a linear reference-counted handle for sharing a value with
+// tasks. Create it with `Shared.new(value)`, obtain another handle with
+// `.share()` inside a `fork`, read with `.with { value => ... }`, and release
+// each handle with `Shared.release(move handle)` exactly once.
+//
+// Implement `shared_sum` to read `x`, then let a forked task add `y` using a
+// shared handle.
+//
+// HINT: Create `let shared = Shared.new(x)` and release it with
+// `defer Shared.release(move shared)`.
+// HINT: Inside `fork`, `let copy = shared.share()`, `defer
+// Shared.release(move copy)`, and return `copy.with { value => value + y }`.
+
+namespace concurrency_shared_demo
+
+pub fn shared_sum(x: u64, y: u64) -> u64 needs { std.tasks.Tasks } {
+    0
+}
+
+test "shared handles read the same value" {
+    provide { std.tasks.Tasks.Deterministic } {
+        assert shared_sum(20, 22) == 42
+        assert shared_sum(0, 7) == 7
+    }
+}
+
+// I AM NOT DONE

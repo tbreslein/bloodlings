@@ -1,0 +1,32 @@
+// Exercise 0056: Sorting a Vec
+//
+// `v.sort()` sorts in place using the item type's `Ord`.
+// `v.sort_by { a, b => ... }` sorts with a comparison closure that returns an
+// `Ordering` (`.Less`, `.Equal`, or `.Greater`).
+//
+// Implement ascending and descending sort.
+//
+// HINT: `v.sort()` sorts ascending by itself.
+// HINT: For descending order compare `b.cmp(a)`.
+
+namespace vec_sort
+
+pub fn sort_ascending(mut v: Vec<u64>) {
+}
+
+pub fn sort_descending(mut v: Vec<u64>) {
+}
+
+test "sort puts numbers in ascending order" {
+    let v: Vec<u64> = [3, 1, 4, 2]
+    sort_ascending(mut v)
+    assert v[0] == 1 && v[1] == 2 && v[2] == 3 && v[3] == 4
+}
+
+test "sort_by puts numbers in descending order" {
+    let v: Vec<u64> = [3, 1, 4, 2]
+    sort_descending(mut v)
+    assert v[0] == 4 && v[1] == 3 && v[2] == 2 && v[3] == 1
+}
+
+// I AM NOT DONE

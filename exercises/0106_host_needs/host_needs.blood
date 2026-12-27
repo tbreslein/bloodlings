@@ -1,0 +1,33 @@
+// Exercise 0106: Narrow needs and propagation
+//
+// A helper that uses a service names the narrow service it needs, such as
+// `std.sys.Env`, in its `needs` row. A caller of that helper must declare the
+// same need, so the requirement propagates up to the root that provides it.
+//
+// Implement `tag` to read environment variable `BLOODLINGS_TAG` and fall back
+// to `"none"` with `??`. Implement `describe` to return `"tag: ${tag()}"`.
+//
+// HINT: `std.sys.Env.var("BLOODLINGS_TAG") ?? "none"`.
+// HINT: Both functions declare `needs { std.sys.Env }`; tests provide Env.Test.
+
+namespace host_needs_demo
+
+pub fn tag() -> str needs { std.sys.Env } {
+    ""
+}
+
+pub fn describe() -> str needs { std.sys.Env } {
+    ""
+}
+
+test "reads a variable and falls back when unset" {
+    provide { std.sys.Env.Test } {
+        assert tag() == "none"
+        assert describe() == "tag: none"
+        std.sys.Env.Test.set("BLOODLINGS_TAG", "blue")
+        assert tag() == "blue"
+        assert describe() == "tag: blue"
+    }
+}
+
+// I AM NOT DONE

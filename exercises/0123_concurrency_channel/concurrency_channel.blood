@@ -1,0 +1,33 @@
+// Exercise 0123: Channels
+//
+// `std.sync.Channel.new<T>(capacity)` makes a linear FIFO channel;
+// `ch.sink()` makes a linear producer handle in the same channel.
+// `sink.try_send(item)` returns a `Result`, and `ch.try_recv()` returns
+// `.Ok(item)` or `.Err(...)`. Every linear `Sink` and `Channel` handle must be
+// released once with `Sink.release(move sink)` and
+// `Channel.release(move ch)`.
+//
+// Implement `roundtrip(value)` to send `value` through the channel and return
+// the value received.
+//
+// HINT: `let _ = sink.try_send(value)` then match `ch.try_recv()` for `.Ok(x)`.
+// HINT: Keep the two `release` calls at the end; they consume the linear
+// handles.
+
+namespace concurrency_channel_demo
+
+pub fn roundtrip(value: u64) -> u64 {
+    let ch = std.sync.Channel.new<u64>(2)
+    let sink = ch.sink()
+    let got = 0
+    std.sync.Sink.release(move sink)
+    std.sync.Channel.release(move ch)
+    got
+}
+
+test "sends and receives through a channel" {
+    assert roundtrip(7) == 7
+    assert roundtrip(123) == 123
+}
+
+// I AM NOT DONE

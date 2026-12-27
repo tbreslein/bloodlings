@@ -1,0 +1,49 @@
+// Exercise 0103: Forwarding layers
+//
+// A wrapping layer declares `needs { S }` and overrides chosen operations by
+// calling the outer `S.op(...)`. Trailing `..` forwards every omitted
+// operation to the outer layer unchanged.
+//
+// Fix `Counter.Double.base` so it doubles the outer value. `label` is already
+// forwarded by `..`.
+//
+// HINT: The body is `Counter.base() * 2`.
+
+namespace forwarding_layer_demo
+
+pub service Counter {
+    fn base() -> u64;
+    fn label() -> str;
+}
+
+pub layer Counter.Plain: Counter {
+    fn base() -> u64 {
+        5
+    }
+    fn label() -> str {
+        "plain"
+    }
+}
+
+pub layer Counter.Double: Counter needs { Counter } {
+    fn base() -> u64 {
+        0
+    }
+    ..
+}
+
+test "the plain layer alone" {
+    provide { Counter.Plain } {
+        assert Counter.base() == 5
+        assert Counter.label() == "plain"
+    }
+}
+
+test "the wrapping layer overrides base and forwards label" {
+    provide { Counter.Plain, Counter.Double } {
+        assert Counter.base() == 10
+        assert Counter.label() == "plain"
+    }
+}
+
+// I AM NOT DONE

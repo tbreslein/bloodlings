@@ -1,0 +1,26 @@
+// Exercise 0018: while loops
+//
+// `while condition { ... }` repeats while the condition is true. Use a
+// typed local counter that you change inside the loop.
+//
+// Implement `sum_to` to return 1 + 2 + ... + n (and 0 when n is 0).
+//
+// HINT: Start with `let total: u64 = 0` and `let i: u64 = 1`.
+// HINT: Loop while `i <= n`, adding `i` to `total` and incrementing `i`.
+
+namespace while_loops
+
+pub fn sum_to(n: u64) -> u64 {
+    0
+}
+
+test "sums the numbers up to n" {
+    assert sum_to(5) == 15
+    assert sum_to(1) == 1
+}
+
+test "zero adds nothing" {
+    assert sum_to(0) == 0
+}
+
+// I AM NOT DONE

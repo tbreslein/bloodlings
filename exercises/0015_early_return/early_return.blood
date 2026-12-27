@@ -1,0 +1,29 @@
+// Exercise 0015: Early return
+//
+// `return` leaves the function immediately with the given value. Code after
+// the `return` is skipped.
+//
+// Implement `absolute` so negative numbers become positive.
+//
+// HINT: Start with `if n < 0 { return -n }`, then make `n` the final
+// expression for the other cases.
+
+namespace early_return
+
+pub fn absolute(n: i64) -> i64 {
+    0
+}
+
+test "negative numbers become positive" {
+    assert absolute(-5) == 5
+}
+
+test "positive numbers stay positive" {
+    assert absolute(5) == 5
+}
+
+test "zero stays zero" {
+    assert absolute(0) == 0
+}
+
+// I AM NOT DONE

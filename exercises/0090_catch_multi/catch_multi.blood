@@ -1,0 +1,71 @@
+// Exercise 0090: Multiple errors in catch
+//
+// A `catch` can cover several error types. Use `|` to share one arm between
+// patterns, `_ => ?` to re-raise everything not matched earlier, and a final
+// `e =>` arm when there is a single error type left (`e` can be printed when
+// the error derives `Show`).
+//
+// `check` and `upper` are given. Implement `capped`, `label`, and `explain`.
+//
+// HINT: `capped`: catch `TooBig { .. } => 100, _ => ?` and declare
+// `fails { BadInput }`.
+// HINT: `label`: catch `TooBig { .. } | BadInput.Negative => "bad"`.
+// HINT: `explain`: catch `e => "too big: $e"`; `TooBig` derives `Show`.
+
+namespace catch_multi_demo
+
+@derive(Show)
+pub struct TooBig {
+    n: i64
+}
+
+pub enum BadInput {
+    Negative
+}
+
+fn check(n: i64) -> i64 fails { TooBig, BadInput } {
+    if n < 0 { fail .Negative }
+    if n > 100 { fail TooBig { n } }
+    n
+}
+
+fn upper(n: i64) -> i64 fails { TooBig } {
+    if n > 100 { fail TooBig { n } } else { n }
+}
+
+pub fn capped(n: i64) -> i64 fails { BadInput } {
+    0
+}
+
+pub fn label(n: i64) -> str {
+    ""
+}
+
+pub fn explain(n: i64) -> str {
+    ""
+}
+
+test "catches one error and re-raises the rest" {
+    assert capped(5)? == 5
+    assert capped(500)? == 100
+    let r = try capped(-1)
+    assert match r {
+        .Ok(_) => false,
+        .Err(BadInput.Negative) => true,
+    }
+}
+
+test "one arm shares patterns across error types" {
+    assert label(5) == "ok"
+    assert label(500) == "bad"
+    assert label(-1) == "bad"
+}
+
+test "last arm binds and prints a single error type" {
+    assert explain(5) == "ok"
+    let text = explain(200)
+    assert text.contains("TooBig")
+    assert text.contains("200")
+}
+
+// I AM NOT DONE

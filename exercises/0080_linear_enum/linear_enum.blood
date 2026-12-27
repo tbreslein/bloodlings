@@ -1,0 +1,41 @@
+// Exercise 0080: Linear enums
+//
+// A `linear enum` must be consumed exactly once, like a linear struct.
+// `match move r` consumes the enum and destructures the variant payloads.
+// Variants that hold another linear value (here a `Handle`) must consume it.
+//
+// Implement `release`.
+//
+// HINT: Match `Resource.Empty => 0` and
+// `Resource.File { handle } => { let Handle { id } = move handle; id }`.
+
+namespace linear_enum_demo
+
+pub linear struct Handle {
+    id: u64
+}
+
+pub linear enum Resource {
+    Empty
+    File { handle: Handle }
+}
+
+pub fn release(move r: Resource) -> u64 {
+    match move r {
+        Resource.Empty => 0,
+        Resource.File { handle } => {
+            let Handle { id } = move handle
+            id * 0
+        }
+    }
+}
+
+test "unit variant consumes the enum" {
+    assert release(Resource.Empty) == 0
+}
+
+test "payload variant consumes the handle too" {
+    assert release(Resource.File { handle: Handle { id: 5 } }) == 5
+}
+
+// I AM NOT DONE

@@ -1,0 +1,47 @@
+// Exercise 0053: Vec basics
+//
+// `Vec.new()` makes an empty growable list. `.push(value)` appends,
+// `.pop()` removes and returns the last item (it fails `NotFound` when empty),
+// `.len()` counts items, and `.clear()` empties the list.
+//
+// Implement the three functions.
+//
+// HINT: Build the list with `let v: Vec<u64> = Vec.new()`, then push 10, 20, 30.
+// HINT: `.pop()` can fail; `v.pop() ?? 0` supplies a fallback.
+// HINT: `clear_len` should call `v.clear()` before returning `v.len()`.
+
+namespace vec_basics
+
+pub fn build() -> Vec<u64> {
+    Vec.new()
+}
+
+pub fn pop_last(mut v: Vec<u64>) -> u64 {
+    0
+}
+
+pub fn clear_len(mut v: Vec<u64>) -> u64 {
+    v.len()
+}
+
+test "build pushes three items" {
+    let v = build()
+    assert v.len() == 3
+    assert v[0] == 10 && v[1] == 20 && v[2] == 30
+}
+
+test "pop removes the last item, or gives zero when empty" {
+    let v = build()
+    assert pop_last(mut v) == 30
+    assert v.len() == 2
+    let empty: Vec<u64> = Vec.new()
+    assert pop_last(mut empty) == 0
+}
+
+test "clear empties the vector" {
+    let v = build()
+    assert clear_len(mut v) == 0
+    assert v.len() == 0
+}
+
+// I AM NOT DONE

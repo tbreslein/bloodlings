@@ -1,0 +1,43 @@
+// Exercise 0009: Booleans
+//
+// `bool` has two values, `true` and `false`. Combine them with `&&` (and),
+// `||` (or), and negate with `!`.
+//
+// Implement the three boolean operations.
+//
+// HINT: `a && b` is true only when both are true.
+// HINT: `a || b` is true when at least one is true.
+// HINT: `!a` flips the value.
+
+namespace booleans
+
+priv fn both(a: bool, b: bool) -> bool {
+    false
+}
+
+priv fn either(a: bool, b: bool) -> bool {
+    false
+}
+
+pub fn opposite(a: bool) -> bool {
+    false
+}
+
+test "both is true only when both inputs are true" {
+    assert both(true, true)
+    assert !both(true, false)
+    assert !both(false, false)
+}
+
+test "either is true when at least one input is true" {
+    assert either(true, false)
+    assert either(false, true)
+    assert !either(false, false)
+}
+
+test "opposite flips the input" {
+    assert opposite(false)
+    assert !opposite(true)
+}
+
+// I AM NOT DONE

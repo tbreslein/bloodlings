@@ -1,0 +1,27 @@
+// Exercise 0003: Namespaces
+//
+// A `namespace` declaration applies until the next `namespace` in the file.
+// Blood has no imports: call public items with their full dotted path.
+//
+// Make `eight` call `double(4)` through the `namespaces.math` namespace.
+//
+// HINT: From `namespace namespaces`, the function above is named
+// `namespaces.math.double`.
+
+namespace namespaces.math
+
+pub fn double(n: u64) -> u64 {
+    n * 2
+}
+
+namespace namespaces
+
+pub fn eight() -> u64 {
+    0
+}
+
+test "calls a function through a namespace" {
+    assert eight() == 8
+}
+
+// I AM NOT DONE

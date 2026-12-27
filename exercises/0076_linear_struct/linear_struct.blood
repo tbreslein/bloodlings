@@ -1,0 +1,37 @@
+// Exercise 0076: Linear structs
+//
+// `linear struct` values must be consumed exactly once. Constructing one with
+// `Ticket { id }` is allowed in its own namespace; consuming it with a
+// destructuring `let Ticket { id } = move t` releases the obligation. Copying
+// or dropping a linear value is refused (`linear_copy`, `linear_not_consumed`).
+//
+// Implement `issue` and `redeem`.
+//
+// HINT: `issue` returns `Ticket { id }`.
+// HINT: `redeem` destructures with `let Ticket { id } = move t` and returns `id`.
+
+namespace linear_struct_demo
+
+pub linear struct Ticket {
+    id: u64
+}
+
+pub fn issue(id: u64) -> Ticket {
+    Ticket { id: 0 }
+}
+
+pub fn redeem(move t: Ticket) -> u64 {
+    let Ticket { id } = move t
+    id * 0
+}
+
+test "a linear ticket is constructed and consumed" {
+    let t = issue(7)
+    assert redeem(move t) == 7
+}
+
+test "a fresh ticket can be passed directly" {
+    assert redeem(issue(3)) == 3
+}
+
+// I AM NOT DONE

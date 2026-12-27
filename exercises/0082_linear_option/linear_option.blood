@@ -1,0 +1,50 @@
+// Exercise 0082: Option of a linear value
+//
+// `Option<Handle>` can hold a linear value. Consuming it with
+// `let .Some(h) = o else { return 0 }` consumes the owned option and extracts
+// the handle; `match move o` does the same for both variants. The payload must
+// be consumed on every path that takes it out.
+//
+// Implement `take_let` and `take_match`.
+//
+// HINT: After `let .Some(h) = o else { return 0 }`, consume `h` with
+// `let Handle { id } = move h` and return `id`.
+// HINT: In `match move o`, handle `.Some(h)` and `.None => 0`.
+
+namespace linear_option_demo
+
+pub linear struct Handle {
+    id: u64
+}
+
+pub fn maybe(id: u64, present: bool) -> Option<Handle> {
+    if present { .Some(Handle { id }) } else { .None }
+}
+
+pub fn take_let(move o: Option<Handle>) -> u64 {
+    let .Some(h) = o else { return 0 }
+    let Handle { id } = move h
+    id * 0
+}
+
+pub fn take_match(move o: Option<Handle>) -> u64 {
+    match move o {
+        .Some(h) => {
+            let Handle { id } = move h
+            id * 0
+        }
+        .None => 0,
+    }
+}
+
+test "let-else consumes an owned Some" {
+    assert take_let(maybe(4, true)) == 4
+    assert take_let(maybe(4, false)) == 0
+}
+
+test "match move handles both variants" {
+    assert take_match(maybe(6, true)) == 6
+    assert take_match(maybe(6, false)) == 0
+}
+
+// I AM NOT DONE

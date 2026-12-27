@@ -1,0 +1,26 @@
+// Exercise 0107: Providing the Host bundle
+//
+// A root can write `provide { std.sys.Host }` to wire any host service it
+// actually uses, such as `std.sys.Fs`, `std.sys.Env`, or `std.sys.Stdio`.
+// The bundle is lazy: only the capabilities the body demands are charged.
+// Prefer the narrow service in `needs` (`std.sys.Fs`, not `Host`), and keep
+// `provide { std.sys.Host }` at a program or test root.
+//
+// Implement `manifest_exists` using `std.sys.Fs.exists("package.blood")`.
+//
+// HINT: `std.sys.Fs.exists("package.blood")` returns `bool` and fails
+// `std.sys.IoError`; propagate the failure with `?`.
+
+namespace host_provide_demo
+
+pub fn manifest_exists() -> bool needs { std.sys.Fs } fails { std.sys.IoError } {
+    false
+}
+
+test "provide Host supplies the file service on demand" {
+    provide { std.sys.Host } {
+        assert manifest_exists()?
+    }
+}
+
+// I AM NOT DONE

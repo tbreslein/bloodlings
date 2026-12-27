@@ -1,0 +1,36 @@
+// Exercise 0079: Linear values on every branch
+//
+// When control flow branches, each branch must consume the linear value once.
+// Moving the same binding in both `if` and `else` is allowed because only one
+// branch runs.
+//
+// Implement `release`: return `id` when `flag` is true, and `id + 1` when false.
+//
+// HINT: Destructure `let Permit { id } = move p` inside each branch.
+// HINT: Return `id` in the `if` branch and `id + 1` in the `else` branch.
+
+namespace linear_branches_demo
+
+pub linear struct Permit {
+    id: u64
+}
+
+pub fn release(move p: Permit, flag: bool) -> u64 {
+    if flag {
+        let Permit { id } = move p
+        id * 0
+    } else {
+        let Permit { id } = move p
+        id * 0
+    }
+}
+
+test "consumes on the true branch" {
+    assert release(Permit { id: 5 }, true) == 5
+}
+
+test "consumes on the false branch" {
+    assert release(Permit { id: 5 }, false) == 6
+}
+
+// I AM NOT DONE

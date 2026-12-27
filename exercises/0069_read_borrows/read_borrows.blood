@@ -1,0 +1,35 @@
+// Exercise 0069: Read borrows
+//
+// A parameter without `mut` or `move` is a read borrow. The caller keeps
+// ownership, so the value is still usable after the call. Returning an owned
+// value copied from a borrowed parameter requires `.clone()`.
+//
+// Implement `keep` and `doubled_len`.
+//
+// HINT: `keep` should return `text.clone()`.
+// HINT: `doubled_len` returns `s.len() * 2`.
+
+namespace read_borrows
+
+pub fn keep(text: str) -> str {
+    ""
+}
+
+pub fn doubled_len(s: str) -> u64 {
+    0
+}
+
+test "a read borrow returns an owned copy" {
+    let name = "blood"
+    let copy = keep(name)
+    assert copy == "blood"
+    assert name.len() == 5
+}
+
+test "a read borrow leaves the caller's value usable" {
+    let name = "blood"
+    assert doubled_len(name) == 10
+    assert name == "blood"
+}
+
+// I AM NOT DONE

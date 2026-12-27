@@ -1,0 +1,38 @@
+// Exercise 0042: Deriving Ord
+//
+// `@derive(Ord)` (together with `Eq`) gives `<`, `>`, and `.cmp()` on a
+// struct or enum. The fields are compared in declaration order.
+//
+// Implement `lower` and `compare`.
+//
+// HINT: `lower` returns `a < b`.
+// HINT: `compare` returns `a.cmp(b)`, which is `.Less`, `.Equal`, or `.Greater`.
+
+namespace derive_ord
+
+@derive(Eq, Ord)
+pub struct Score {
+    points: u64
+}
+
+pub fn lower(a: Score, b: Score) -> bool {
+    false
+}
+
+pub fn compare(a: Score, b: Score) -> Ordering {
+    .Equal
+}
+
+test "lower compares by points" {
+    assert lower(Score { points: 1 }, Score { points: 2 })
+    assert !lower(Score { points: 2 }, Score { points: 1 })
+    assert !lower(Score { points: 2 }, Score { points: 2 })
+}
+
+test "compare returns an Ordering" {
+    assert compare(Score { points: 1 }, Score { points: 2 }) is .Less
+    assert compare(Score { points: 2 }, Score { points: 1 }) is .Greater
+    assert compare(Score { points: 2 }, Score { points: 2 }) is .Equal
+}
+
+// I AM NOT DONE

@@ -1,0 +1,57 @@
+// Exercise 0054: Vec access
+//
+// `v[i]` borrows an item and traps when `i` is out of bounds.
+// `v.get_view(i)` returns `Option<view u64>` (borrowed),
+// `v.get_cloned(i)` returns `Option<u64>` (owned), and
+// `v.get(i)` clones or fails `NotFound`.
+//
+// Implement the four functions.
+//
+// HINT: `v[1]`, `v.get_view(0)`, `v.get_cloned(0)`, and `v.get(0) ?? 0`.
+// HINT: For `get_view`, match the `Option` with `if v.get_view(0) is .Some(x)`.
+
+namespace vec_access
+
+pub fn second(v: Vec<u64>) -> u64 {
+    0
+}
+
+pub fn doubled_first(v: Vec<u64>) -> u64 {
+    0
+}
+
+pub fn first_cloned(v: Vec<u64>) -> Option<u64> {
+    .None
+}
+
+pub fn first_owned(v: Vec<u64>) -> u64 {
+    0
+}
+
+test "indexing reads an item" {
+    let v: Vec<u64> = [4, 7]
+    assert second(v) == 7
+}
+
+test "get_view borrows the item" {
+    let v: Vec<u64> = [4, 7]
+    assert doubled_first(v) == 8
+    let empty: Vec<u64> = []
+    assert doubled_first(empty) == 0
+}
+
+test "get_cloned returns an owned Option" {
+    let v: Vec<u64> = [4, 7]
+    assert first_cloned(v) is .Some(x) && x == 4
+    let empty: Vec<u64> = []
+    assert first_cloned(empty) is .None
+}
+
+test "get clones or gives a default" {
+    let v: Vec<u64> = [4, 7]
+    assert first_owned(v) == 4
+    let empty: Vec<u64> = []
+    assert first_owned(empty) == 0
+}
+
+// I AM NOT DONE

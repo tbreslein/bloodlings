@@ -1,0 +1,33 @@
+// Exercise 0027: Tuples
+//
+// Tuples group two or more values: `(u64, u64)`. Read fields with `.0` and
+// `.1`, or unpack them with `let (a, b) = pair`.
+//
+// Implement `min_max` (smaller value first) and `first`.
+//
+// HINT: `if a < b { (a, b) } else { (b, a) }`.
+// HINT: `pair.0` reads the first field.
+
+namespace tuples
+
+pub fn min_max(a: u64, b: u64) -> (u64, u64) {
+    (0, 0)
+}
+
+pub fn first(pair: (u64, u64)) -> u64 {
+    0
+}
+
+test "returns the pair in order" {
+    let (lo, hi) = min_max(9, 4)
+    assert lo == 4 && hi == 9
+
+    let pair = min_max(2, 5)
+    assert pair.0 == 2 && pair.1 == 5
+}
+
+test "destructuring a parameter" {
+    assert first((7, 8)) == 7
+}
+
+// I AM NOT DONE

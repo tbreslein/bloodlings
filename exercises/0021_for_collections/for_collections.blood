@@ -1,0 +1,34 @@
+// Exercise 0021: for over collections
+//
+// `for x in xs` reads each element in turn. `for x in mut xs` lets you edit
+// each element in place. Arrays auto-borrow to `[u64]` parameters.
+//
+// Implement `sum` and `increment_all`.
+//
+// HINT: In `sum`, add each `x` to a `let total: u64 = 0`.
+// HINT: In `increment_all`, use `for x in mut xs { x += 1 }`.
+
+namespace for_collections
+
+pub fn sum(xs: [u64]) -> u64 {
+    0
+}
+
+pub fn increment_all(mut xs: [u64]) {
+}
+
+test "sums every element" {
+    let xs: [u64; 3] = [1, 2, 3]
+    assert sum(xs) == 6
+    assert sum([4, 5]) == 9
+}
+
+test "mut iteration edits elements in place" {
+    let ys: [u64; 3] = [1, 2, 3]
+    increment_all(mut ys)
+    assert ys[0] == 2
+    assert ys[1] == 3
+    assert ys[2] == 4
+}
+
+// I AM NOT DONE

@@ -1,0 +1,39 @@
+// Exercise 0113: JSON encode and decode
+//
+// `@derive(std.Json)` lets a struct encode with `std.json.encode(value)` and
+// decode with `std.json.decode<T>(text)`. Decoding failures are `std.json.Bad`.
+//
+// Implement `encode_user` and `decode_age`.
+//
+// HINT: `std.json.encode(User { name: name.clone(), age })`.
+// HINT: `let user: User = std.json.decode(text)?; user.age`.
+
+namespace json_encode_demo
+
+@derive(std.Json)
+pub struct User {
+    name: str
+    age: u64
+}
+
+pub fn encode_user(name: str, age: u64) -> str {
+    ""
+}
+
+pub fn decode_age(text: str) -> u64 fails { std.json.Bad } {
+    0
+}
+
+test "encodes fields to JSON text" {
+    let text = encode_user("Ada", 36)
+    assert text.contains("Ada")
+    assert text.contains("36")
+}
+
+test "decodes a User back from JSON" {
+    let text = encode_user("Ada", 36)
+    assert decode_age(text)? == 36
+    assert decode_age("{\"name\":\"Bo\",\"age\":7}")? == 7
+}
+
+// I AM NOT DONE

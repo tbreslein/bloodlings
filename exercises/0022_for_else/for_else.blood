@@ -1,0 +1,33 @@
+// Exercise 0022: for ... else
+//
+// A `for` loop can be an expression. `break x` makes the loop's value `x`;
+// the `else` block is the value when the loop finishes without breaking.
+//
+// Implement `first_over`, returning the first element greater than `limit`,
+// or 0 if no element is greater.
+//
+// HINT: Write:
+//   for x in xs {
+//       if x > limit { break x }
+//   } else {
+//       0
+//   }
+
+namespace for_else
+
+pub fn first_over(xs: [u64], limit: u64) -> u64 {
+    0
+}
+
+test "finds the first element over the limit" {
+    let xs: [u64; 3] = [1, 6, 8]
+    assert first_over(xs, 5) == 6
+    assert first_over(xs, 0) == 1
+}
+
+test "returns zero when nothing is over the limit" {
+    let xs: [u64; 3] = [1, 2, 3]
+    assert first_over(xs, 9) == 0
+}
+
+// I AM NOT DONE

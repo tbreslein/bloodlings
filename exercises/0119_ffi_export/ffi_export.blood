@@ -1,0 +1,41 @@
+// Exercise 0119: Calling C and exporting to C
+//
+// An `extern service` declares C functions by symbol; package.blood lists
+// those symbols under `ffi: Ffi { symbols: [...] }`. A root provides the extern
+// service to call it. `@export("name")` exposes a Blood function with a C
+// symbol name (also admitted by the `bloodlings_*` symbol pattern).
+//
+// Implement `call_abs` by calling `C.abs(x)` and `add` by returning `a + b`.
+//
+// HINT: `call_abs` calls `C.abs(x)` (it needs `{ C }`).
+// HINT: The tests call the exported `add` directly; the C symbol would also
+// work from a C program linked against the built library.
+
+namespace ffi_export_demo
+
+extern service C {
+    fn abs(x: i32) -> i32 = "abs";
+}
+
+pub fn call_abs(x: i32) -> i32 needs { C } {
+    0
+}
+
+@export("bloodlings_add")
+pub fn add(a: i32, b: i32) -> i32 {
+    0
+}
+
+test "extern service calls the C function" {
+    provide { C } {
+        assert call_abs(-5) == 5
+        assert call_abs(3) == 3
+    }
+}
+
+test "exported function computes its result" {
+    assert add(2, 3) == 5
+    assert add(-1, 1) == 0
+}
+
+// I AM NOT DONE

@@ -1,0 +1,41 @@
+// Exercise 0084: Linear cleanup with defer
+//
+// A linear value can be consumed by a cleanup action scheduled with `defer`.
+// The action runs when the scope exits (normally or early), so the obligation
+// is discharged on every structured exit.
+//
+// Implement `defer_release` so the handle with id `id` is released on exit.
+//
+// HINT: Build `let h = Handle { id }`, then write
+// `defer release(move h, mut log)` and nothing else.
+
+namespace linear_defer_demo
+
+pub linear struct Handle {
+    id: u64
+}
+
+fn release(move h: Handle, mut log: Vec<u64>) {
+    let Handle { id } = move h
+    log.push(id)
+}
+
+pub fn defer_release(id: u64, mut log: Vec<u64>) {
+    let h = Handle { id: 0 }
+    release(move h, mut log)
+}
+
+test "defer releases the handle at scope exit" {
+    let log: Vec<u64> = []
+    defer_release(7, mut log)
+    assert log.len() == 1
+    assert log[0] == 7
+}
+
+test "another id is released too" {
+    let log: Vec<u64> = []
+    defer_release(3, mut log)
+    assert log.len() == 1 && log[0] == 3
+}
+
+// I AM NOT DONE

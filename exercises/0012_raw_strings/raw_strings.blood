@@ -1,0 +1,46 @@
+// Exercise 0012: Raw and block strings
+//
+// A raw string keeps backslashes as written: `r"C:\temp"`. Use `r#"..."#`
+// when the text contains double quotes. A `"""` block string starts after
+// the opening newline and strips the closing line's indentation.
+//
+// Return the three strings the tests expect.
+//
+// HINT: `r"C:\temp"` has the same value as `"C:\\temp"`.
+// HINT: `r#"say "hi""#` has the same value as `"say \"hi\""`.
+// HINT: For `block`, write three quoted lines:
+//   """
+//   one
+//   two
+//   """
+
+namespace raw_strings
+
+pub fn raw_path() -> str {
+    ""
+}
+
+pub fn raw_quoted() -> str {
+    ""
+}
+
+pub fn block() -> str {
+    ""
+}
+
+test "raw strings keep backslashes" {
+    assert raw_path() == "C:\\temp"
+    assert raw_path() == r"C:\temp"
+}
+
+test "raw strings can contain quotes" {
+    assert raw_quoted() == "say \"hi\""
+}
+
+test "block strings span lines" {
+    let text = block()
+    assert text.contains("one")
+    assert text.contains("two")
+}
+
+// I AM NOT DONE

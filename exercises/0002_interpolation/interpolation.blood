@@ -1,0 +1,38 @@
+// Exercise 0002: Interpolation
+//
+// Double-quoted strings insert values with `$name` for a variable and
+// `${expr}` for any expression. Write `$$` for a literal dollar sign.
+//
+// Fill in the three functions so the tests pass.
+//
+// HINT: `"Hello, $name!"` inserts the parameter `name`.
+// HINT: `"${count + 1}"` inserts the value of an expression.
+// HINT: `"$$${amount}"` is a dollar sign followed by `amount`.
+
+namespace interpolation
+
+pub fn greet(name: str) -> str {
+    ""
+}
+
+pub fn describe(name: str, count: u64) -> str {
+    ""
+}
+
+pub fn price_label(amount: u64) -> str {
+    ""
+}
+
+test "inserts a variable" {
+    assert greet("world") == "Hello, world!"
+}
+
+test "inserts an expression" {
+    assert describe("apples", 3) == "apples: 4"
+}
+
+test "writes a literal dollar sign" {
+    assert price_label(5) == "$5"
+}
+
+// I AM NOT DONE

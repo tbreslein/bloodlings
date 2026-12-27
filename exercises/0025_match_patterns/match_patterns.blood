@@ -1,0 +1,31 @@
+// Exercise 0025: match patterns
+//
+// Match arms can be literal patterns, alternatives with `|`, and guarded
+// patterns written `pattern if condition => value`. The arms are checked
+// top to bottom.
+//
+// Implement `bucket`:
+//   0             -> "zero"
+//   1 or 2        -> "tiny"
+//   less than 10  -> "small"
+//   even          -> "even"
+//   anything else -> "big"
+//
+// HINT: Use `0 =>`, `1 | 2 =>`, `x if x < 10 =>`, `x if x % 2 == 0 =>`,
+// and `_ =>`.
+
+namespace match_patterns
+
+pub fn bucket(n: u64) -> str {
+    ""
+}
+
+test "matches by pattern" {
+    assert bucket(0) == "zero"
+    assert bucket(2) == "tiny"
+    assert bucket(7) == "small"
+    assert bucket(12) == "even"
+    assert bucket(11) == "big"
+}
+
+// I AM NOT DONE

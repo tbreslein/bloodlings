@@ -1,0 +1,33 @@
+// Exercise 0043: Deriving Copy
+//
+// `@derive(Copy)` means assigning the struct copies its bits instead of
+// moving it. Both the original and the copy remain usable and independent.
+//
+// Implement `total` to return both fields added together.
+//
+// HINT: `total` is `p.a + p.b`. The test already relies on `@derive(Copy)`
+// when it makes `copy = p` and keeps using `p`.
+
+namespace derive_copy
+
+@derive(Copy)
+pub struct Pair {
+    a: u64
+    b: u64
+}
+
+pub fn total(p: Pair) -> u64 {
+    0
+}
+
+test "copies stay usable and independent" {
+    let p = Pair { a: 2, b: 3 }
+    let copy = p
+    assert total(copy) == 5
+    assert total(p) == 5
+    copy.a = 9
+    assert p.a == 2
+    assert copy.a == 9
+}
+
+// I AM NOT DONE

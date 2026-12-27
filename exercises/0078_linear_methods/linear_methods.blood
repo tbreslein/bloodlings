@@ -1,0 +1,36 @@
+// Exercise 0078: Linear methods
+//
+// A companion function can be a constructor (`File.open(fd)`) or a consuming
+// method (`f.close()`). A method with `move f: File` consumes its receiver;
+// the dot call uses it automatically.
+//
+// Implement `File.open` and `File.close`.
+//
+// HINT: `File.open` returns `File { fd }`.
+// HINT: `File.close` does `let File { fd } = move f` and returns `fd`.
+
+namespace linear_methods_demo
+
+pub linear struct File {
+    fd: u64
+}
+
+pub fn File.open(fd: u64) -> File {
+    File { fd: 0 }
+}
+
+pub fn File.close(move f: File) -> u64 {
+    let File { fd } = move f
+    fd * 0
+}
+
+test "open then consuming method close" {
+    let f = File.open(3)
+    assert f.close() == 3
+}
+
+test "constructor and method chain" {
+    assert File.open(8).close() == 8
+}
+
+// I AM NOT DONE

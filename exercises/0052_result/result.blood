@@ -1,0 +1,57 @@
+// Exercise 0052: Result
+//
+// `Result<T, E>` is either `.Ok(value)` or `.Err(error)`. Use
+// `.is_ok()` / `.is_err()` to test, `.ok()` / `.err()` to convert one side to
+// an `Option`, and `.unwrap_or(default)` to take the Ok value or a fallback.
+//
+// Implement the five functions.
+//
+// HINT: `r.unwrap_or(0)`, `r.is_ok()`, `r.is_err()`.
+// HINT: `r.ok()` gives `Option<u64>`; `r.err()` gives an `Option` of the error.
+
+namespace result_basics
+
+pub fn or_zero(r: Result<u64, u64>) -> u64 {
+    0
+}
+
+pub fn good(r: Result<u64, u64>) -> bool {
+    false
+}
+
+pub fn bad(r: Result<u64, u64>) -> bool {
+    false
+}
+
+pub fn ok_value(r: Result<u64, u64>) -> Option<u64> {
+    .None
+}
+
+pub fn err_value(r: Result<u64, u64>) -> Option<u64> {
+    .None
+}
+
+test "unwrap_or takes the Ok value or the default" {
+    let ok: Result<u64, u64> = .Ok(5)
+    let err: Result<u64, u64> = .Err(9)
+    assert or_zero(ok) == 5
+    assert or_zero(err) == 0
+}
+
+test "is_ok and is_err report the side" {
+    let ok: Result<u64, u64> = .Ok(5)
+    let err: Result<u64, u64> = .Err(9)
+    assert good(ok) && !good(err)
+    assert bad(err) && !bad(ok)
+}
+
+test "ok and err move one side into an Option" {
+    let ok: Result<u64, u64> = .Ok(5)
+    let err: Result<u64, u64> = .Err(9)
+    assert ok_value(ok) is .Some(v) && v == 5
+    assert ok_value(err) is .None
+    assert err_value(err) is .Some(e) && e == 9
+    assert err_value(ok) is .None
+}
+
+// I AM NOT DONE

@@ -1,0 +1,45 @@
+// Exercise 0100: Providing a layer
+//
+// A root (a test or `main`) chooses an implementation with
+// `provide { Layer } { ... }`. Two tests can provide different layers for the
+// same service and call the same helper.
+//
+// Implement `read_mode` by calling `Mode.value()`.
+//
+// HINT: The body is `Mode.value()`.
+
+namespace provide_layer_demo
+
+pub service Mode {
+    fn value() -> u64;
+}
+
+pub layer Mode.One: Mode {
+    fn value() -> u64 {
+        1
+    }
+}
+
+pub layer Mode.Two: Mode {
+    fn value() -> u64 {
+        2
+    }
+}
+
+pub fn read_mode() -> u64 needs { Mode } {
+    0
+}
+
+test "provides the One layer" {
+    provide { Mode.One } {
+        assert read_mode() == 1
+    }
+}
+
+test "swaps in the Two layer" {
+    provide { Mode.Two } {
+        assert read_mode() == 2
+    }
+}
+
+// I AM NOT DONE

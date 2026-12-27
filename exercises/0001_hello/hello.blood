@@ -1,0 +1,23 @@
+// Exercise 0001: Hello, Blood
+//
+// Blood tests are ordinary `test "name" { ... }` blocks that sit next to the
+// code they check. `blood test <file>` runs every test in a file.
+//
+// A function's body is one expression, and its last expression is the value
+// the function returns. Fix `hello` so the test passes, then delete the
+// I AM NOT DONE line at the bottom of this file and run `./bloodlings` again.
+//
+// HINT: The function returns whatever string its body evaluates to.
+// Change the string in `hello` to the one the test expects.
+
+namespace hello
+
+pub fn hello() -> str {
+    "Hello, blood!"
+}
+
+test "says hello" {
+    assert hello() == "Hello, world!"
+}
+
+// I AM NOT DONE

@@ -1,0 +1,28 @@
+// Exercise 0023: Stateful loops
+//
+// `loop (i: u64 = 0, acc: u64 = 0) { ... }` carries typed state between
+// iterations. Every path must end in `continue(next_i, next_acc)` or
+// `break value`.
+//
+// Implement `sum_loop` to sum 0 through `n` using a stateful loop.
+//
+// HINT: Inside the loop:
+//   if i > n { break acc }
+//   continue(i + 1, acc + i)
+
+namespace loop_state
+
+pub fn sum_loop(n: u64) -> u64 {
+    0
+}
+
+test "sums zero through n" {
+    assert sum_loop(5) == 15
+    assert sum_loop(1) == 1
+}
+
+test "zero returns zero" {
+    assert sum_loop(0) == 0
+}
+
+// I AM NOT DONE
