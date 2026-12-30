@@ -2,14 +2,18 @@
 //
 // `Box<T>` owns one value on the heap. `Box.new(value)` allocates,
 // `.get()` returns a copy (when `T` is `Clone`), `.view()` borrows it,
-// `.set(value)` replaces it, `.take()` moves the value out, and `.is_empty()`
-// reports whether it was taken.
+// `.set(value)` replaces it, `.take()` moves the value out leaving the box
+// empty, `.is_empty()` reports that state, and `.into_inner()` consumes the
+// box and moves the value out (freeing the cell). `Box` also accepts linear
+// values: `new`, `view`, `view_of`, `is_empty`, and `into_inner` work with
+// `T: ?Discard`.
 //
-// Implement the four functions. Some methods need the element type spelled
-// out, as in `b.get<u64>()`.
+// Implement the four u64 functions and the two linear-token functions.
 //
 // HINT: `Box.new<u64>(value)`.
 // HINT: `b.get<u64>()`, `b.set<u64>(value)`, `b.take<u64>()`.
+// HINT: For the linear token use `Box.new<Token>(Token { id })` and
+// `b.into_inner<Token>()`.
 
 namespace box_demo
 
@@ -28,6 +32,20 @@ pub fn take_value(mut b: Box<u64>) -> u64 {
     0
 }
 
+pub linear struct Token {
+    id: u64
+}
+
+pub fn make_linear(id: u64) -> Box<Token> {
+    Box.new<Token>(Token { id: 0 })
+}
+
+pub fn into_id(move b: Box<Token>) -> u64 {
+    let t = b.into_inner<Token>()
+    let Token { id } = move t
+    id * 0
+}
+
 test "Box new and get" {
     let b = make(7)
     assert read(b) == 7
@@ -43,6 +61,12 @@ test "Box take moves the value out" {
     let b = make(11)
     assert take_value(mut b) == 11
     assert b.is_empty()
+}
+
+test "Box holds a linear value and into_inner moves it out" {
+    let b = make_linear(5)
+    assert into_id(move b) == 5
+    assert into_id(make_linear(9)) == 9
 }
 
 // I AM NOT DONE

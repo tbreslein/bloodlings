@@ -1,9 +1,10 @@
-// Exercise 0105: Bundles
+// Exercise 0105: Composite layers
 //
-// `bundle Name = { LayerA, LayerB }` groups layers under one name.
-// `provide { Name }` is the same as providing every member layer; `needs`
-// also accepts a bundle. Here `Number.Double` wraps `Number.One`, so the two
-// together answer 2.
+// `layer Name = { LayerA, LayerB }` groups layers under one name (the old
+// spelling `bundle Name = { ... }` still parses, but composite `layer` is the
+// current form). `provide { Name }` is the same as providing every member
+// layer; `needs` also accepts a composite layer. Here `Number.Double` wraps
+// `Number.One`, so the two together answer 2.
 //
 // Implement `read` by calling `Number.value()`.
 //
@@ -27,13 +28,13 @@ pub layer Number.Double: Number needs { Number } {
     }
 }
 
-pub bundle Twice = { Number.One, Number.Double }
+pub layer Twice = { Number.One, Number.Double }
 
 pub fn read() -> u64 needs { Number } {
     0
 }
 
-test "provides the whole bundle" {
+test "provides the whole composite layer" {
     provide { Twice } {
         assert read() == 2
     }

@@ -3,17 +3,17 @@
 ## Versioning and tags
 
 - The version of bloodlings is the pinned Blood compiler version in `flake.nix`
-  (`version = "0.0.25"` at the time of writing). Do not invent a separate
+  (`version = "0.0.28"` at the time of writing). Do not invent a separate
   bloodlings version.
 - Do not create, move, or push a version tag for ordinary changes. A version
   tag is only created when the Blood compiler version in `flake.nix` is bumped.
 - When the compiler version is bumped, the tag name is exactly that compiler
-  version string, with no prefix or suffix (for example `0.0.25`). Create an
+  version string, with no prefix or suffix (for example `0.0.28`). Create an
   annotated tag on the commit that bumps the compiler version:
 
   ```sh
-  git tag -a 0.0.25 -m "bloodlings 0.0.25"
-  git push origin 0.0.25
+  git tag -a 0.0.28 -m "bloodlings 0.0.28"
+  git push origin 0.0.28
   ```
 
   The same commit must update `flake.nix` (version, source hash, release URLs)

@@ -1,0 +1,38 @@
+// Exercise 0129: Service operation defaults
+//
+// A `service` operation may declare default parameter values:
+// `fn advance(n: u64, by: u64 = 1) -> u64;`. Callers may omit `by` and the
+// service supplies 1. The layer implementation writes the full parameter
+// list without defaults: `fn advance(n: u64, by: u64) -> u64`.
+//
+// Implement `Step.One.advance` to return `n + by`.
+//
+// HINT: The layer body is `n + by`.
+// HINT: In the tests, `Step.advance(10)` relies on the default `by = 1` and
+// `Step.advance(10, 5)` passes it explicitly.
+
+namespace service_defaults_demo
+
+pub service Step {
+    fn advance(n: u64, by: u64 = 1) -> u64;
+}
+
+pub layer Step.One: Step {
+    fn advance(n: u64, by: u64) -> u64 {
+        n
+    }
+}
+
+test "omitted argument uses the default" {
+    provide { Step.One } {
+        assert Step.advance(10) == 11
+    }
+}
+
+test "explicit argument overrides the default" {
+    provide { Step.One } {
+        assert Step.advance(10, 5) == 15
+    }
+}
+
+// I AM NOT DONE

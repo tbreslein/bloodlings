@@ -1,0 +1,39 @@
+// Exercise 0128: Option.cloned
+//
+// `v.get_view(i)` borrows an item as `Option<view T>`. `Option.cloned` turns
+// an `Option<view T>` into an owned `Option<T>` by cloning the borrowed value
+// (it needs `T: std.Clone`), while `.None` stays `.None`.
+//
+// Implement `cloned_at` using `get_view(i)` and `.cloned()`.
+//
+// HINT: `entries.get_view(i).cloned()`.
+// HINT: The returned `Entry` is an independent owned copy.
+
+namespace option_cloned_demo
+
+pub struct Entry {
+    name: str
+    score: u64
+}
+
+pub fn cloned_at(entries: Vec<Entry>, i: u64) -> Option<Entry> {
+    .None
+}
+
+test "clones the borrowed item into an owned copy" {
+    let entries: Vec<Entry> = [
+        Entry { name: "a", score: 1 },
+        Entry { name: "b", score: 2 },
+    ]
+    let got = cloned_at(entries, 1)
+    assert got is .Some(e) && e.name == "b" && e.score == 2
+    let copy = got ?? Entry { name: "", score: 0 }
+    assert copy.name == "b"
+}
+
+test "a missing index stays None" {
+    let entries: Vec<Entry> = [Entry { name: "a", score: 1 }]
+    assert cloned_at(entries, 5) is .None
+}
+
+// I AM NOT DONE

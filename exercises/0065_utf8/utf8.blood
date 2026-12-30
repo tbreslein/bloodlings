@@ -1,9 +1,10 @@
 // Exercise 0065: UTF-8
 //
-// A `str` is UTF-8 text. `.chars()` iterates its Unicode scalar values,
-// `.is_char_boundary(i)` says whether byte `i` starts a character,
-// `.byte(i)` reads the raw byte at `i`, and `std.text.from_utf8(vec)` turns
-// bytes into a `str` or fails `Malformed` on invalid UTF-8.
+// A `str` is UTF-8 text. `.chars()` iterates its Unicode scalar values as a
+// refined `Char` (a `u32` slot accepts it), `.is_char_boundary(i)` says whether
+// byte `i` starts a character, `.byte(i)` reads the raw byte at `i`, and
+// `std.text.from_utf8(vec)` turns bytes into a `str` or fails
+// `Malformed { at }` on invalid UTF-8.
 //
 // Implement the four functions.
 //
@@ -51,11 +52,23 @@ test "byte reads raw bytes" {
     assert byte_of(s, 2) == 0xA9
 }
 
+test "chars yield values usable in a u32 slot" {
+    let code: u32 = 0
+    for c in "é".chars() {
+        let value: u32 = c
+        code = value
+    }
+    assert code == 233
+}
+
 test "decode copies bytes into an owned str and rejects bad UTF-8" {
     assert decode_owned("hi")? == "hi"
     let bad: Vec<u8> = [255]
     let result = try std.text.from_utf8(bad)
-    assert result is .Err(_)
+    assert match result {
+        .Ok(_) => false,
+        .Err(Malformed { at }) => at == 0,
+    }
 }
 
 // I AM NOT DONE

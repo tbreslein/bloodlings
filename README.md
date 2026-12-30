@@ -8,11 +8,11 @@ Small exercises to get you used to reading and writing
 Each exercise is a small Blood file with something wrong in it and a test
 that shows the problem. Fix the code, make the tests pass, delete the
 `// I AM NOT DONE` line, and move on. See [OUTLINE.md](OUTLINE.md) for the
-full 126-exercise curriculum, all implemented under `exercises/`.
+full 129-exercise curriculum, all implemented under `exercises/`.
 
 ## Prerequisites
 
-You need the `blood` compiler (0.0.25 or newer).
+You need the `blood` compiler (0.0.28 or newer).
 
 With Nix, this repository's flake provides it:
 

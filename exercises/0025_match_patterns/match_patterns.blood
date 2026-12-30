@@ -2,7 +2,7 @@
 //
 // Match arms can be literal patterns, alternatives with `|`, and guarded
 // patterns written `pattern if condition => value`. The arms are checked
-// top to bottom.
+// top to bottom. `match` also works on `str`, with `|` alternatives.
 //
 // Implement `bucket`:
 //   0             -> "zero"
@@ -11,8 +11,15 @@
 //   even          -> "even"
 //   anything else -> "big"
 //
+// Implement `is_yes` for "yes" or "y".
+//
+// Pattern note: in a struct or variant pattern, `{ NAME }` always binds a new
+// local named `NAME`. To match a `const` or a unit variant with that name,
+// write `{ NAME: NAME }`.
+//
 // HINT: Use `0 =>`, `1 | 2 =>`, `x if x < 10 =>`, `x if x % 2 == 0 =>`,
 // and `_ =>`.
+// HINT: For strings use `"yes" | "y" => true, _ => false`.
 
 namespace match_patterns
 
@@ -20,12 +27,23 @@ pub fn bucket(n: u64) -> str {
     ""
 }
 
-test "matches by pattern" {
+pub fn is_yes(s: str) -> bool {
+    false
+}
+
+test "matches by numeric pattern" {
     assert bucket(0) == "zero"
     assert bucket(2) == "tiny"
     assert bucket(7) == "small"
     assert bucket(12) == "even"
     assert bucket(11) == "big"
+}
+
+test "matches string literals and alternatives" {
+    assert is_yes("yes")
+    assert is_yes("y")
+    assert !is_yes("no")
+    assert !is_yes("")
 }
 
 // I AM NOT DONE

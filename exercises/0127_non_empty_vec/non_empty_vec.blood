@@ -1,0 +1,40 @@
+// Exercise 0127: NonEmptyVec
+//
+// `std.NonEmptyVec<T>` is a vector that can never be empty. Start one with
+// `NonEmptyVec.one(value)`, append with `.push(value)`, read with `.len()`,
+// `.first()`, and `.last()`, and call `.pop()` which returns an `Option` and
+// refuses to remove the final item (returns `.None` when one item remains).
+//
+// Implement `build` so it contains both `first` and `second`, and `pop_last`.
+//
+// HINT: `let v = std.NonEmptyVec.one(first)`, `v.push(second)`, then `v`.
+// HINT: `v.pop()` returns `Option<u64>`; at length one it leaves the item in
+// place and returns `.None`.
+
+namespace non_empty_vec_demo
+
+pub fn build(first: u64, second: u64) -> std.NonEmptyVec<u64> {
+    std.NonEmptyVec.one(first)
+}
+
+pub fn pop_last(mut v: std.NonEmptyVec<u64>) -> Option<u64> {
+    .None
+}
+
+test "build has both items in order" {
+    let v = build(3, 4)
+    assert v.len() == 2
+    assert v.first() == 3
+    assert v.last() == 4
+}
+
+test "pop removes the last item but never the only one" {
+    let v = build(3, 4)
+    let popped = pop_last(mut v)
+    assert popped is .Some(x) && x == 4
+    assert v.len() == 1
+    assert pop_last(mut v) is .None
+    assert v.len() == 1
+}
+
+// I AM NOT DONE

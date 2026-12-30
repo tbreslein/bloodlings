@@ -1,12 +1,14 @@
 // Exercise 0013: Character literals
 //
-// Single quotes make an ASCII character literal: `'a'`, `'\n'`, `','`.
-// A character literal takes the integer type of its slot, so it can be used
-// directly as a `u8` or compared with one.
+// Single quotes make a character literal: `'a'`, `'\n'`, `','`, or a Unicode
+// escape such as `'\u{e9}'`. A character literal is a Unicode scalar value
+// typed by its integer slot, so `'\u{e9}'` fits a `u32` but not a `u8`
+// (signed or unsigned 8-bit slots reject values above 127).
 //
-// Implement the three functions using character literals.
+// Implement the four functions using character literals.
 //
 // HINT: `'\n'` is the newline character; `','` is a comma.
+// HINT: `'\u{e9}'` is the character é as a `u32` code point (233).
 // HINT: Lowercase ASCII letters are between `'a'` and `'z'`, inclusive.
 
 namespace chars
@@ -16,6 +18,10 @@ pub fn newline_byte() -> u8 {
 }
 
 pub fn comma_byte() -> u8 {
+    0
+}
+
+pub fn e_acute() -> u32 {
     0
 }
 
@@ -29,6 +35,10 @@ test "newline has code 10" {
 
 test "comma has code 44" {
     assert comma_byte() == 44
+}
+
+test "a Unicode escape is a u32 code point" {
+    assert e_acute() == 233
 }
 
 test "lowercase letters are between a and z" {

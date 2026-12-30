@@ -3,7 +3,7 @@
 Bloodlings is a set of small, broken Blood programs you fix one at a time.
 Each exercise teaches one concept; when a feature has several rules (linear
 types, effects, failure handling), it gets several small exercises instead of
-one large one. All 126 exercises are implemented.
+one large one. All 129 exercises are implemented.
 
 Companion reading: `blood guide`, `blood guide language`,
 `blood guide packages`, `blood guide effects`, and `blood guide testing`.
@@ -22,7 +22,7 @@ Companion reading: `blood guide`, `blood guide language`,
 10. **0010_comparisons** — `== != < <= > >=` and unsigned widening *(implemented)*
 11. **0011_strings** — `str` literals, escapes, `len()`, no `+` on strings *(implemented)*
 12. **0012_raw_strings** — `r"..."`, `r#"..."#`, and `"""` block strings *(implemented)*
-13. **0013_chars** — single-quoted chars and their integer slot type *(implemented)*
+13. **0013_chars** — Unicode character literals and their integer slot type *(implemented)*
 14. **0014_functions** — parameters, return types, and the last-expression value *(implemented)*
 15. **0015_early_return** — `return` to exit a function early *(implemented)*
 16. **0016_if_else** — `if`/`else`, `else if`, and `if` as a value *(implemented)*
@@ -34,7 +34,7 @@ Companion reading: `blood guide`, `blood guide language`,
 22. **0022_for_else** — `for ... else`, `break` values, and search loops *(implemented)*
 23. **0023_loop_state** — stateful `loop (i: u64 = 0) { ... continue(..) }` *(implemented)*
 24. **0024_match_basic** — `match` on enums and exhaustiveness *(implemented)*
-25. **0025_match_patterns** — guards, `|`, and literal patterns *(implemented)*
+25. **0025_match_patterns** — guards, `|`, literal patterns, and `match` on `str` *(implemented)*
 26. **0026_let_else** — `let .Some(v) = x else { ... }` and refutable bindings *(implemented)*
 27. **0027_tuples** — tuples, `.0`/`.1`, and tuple destructuring *(implemented)*
 
@@ -80,9 +80,9 @@ Companion reading: `blood guide`, `blood guide language`,
 62. **0062_derive_hash** — `@derive(Hash)` and custom keys in `Map`/`Set` *(implemented)*
 63. **0063_arrays_slices** — `[T; N]`, `[T]` parameters, range slicing, auto-borrow *(implemented)*
 64. **0064_bytes** — `std.bytes.Bytes`: push bytes and text, `view_of`, `into_vec` *(implemented)*
-65. **0065_utf8** — `.chars()`, `.is_char_boundary()`, and `from_utf8` failures *(implemented)*
+65. **0065_utf8** — `.chars()` (refined `Char`), boundaries, and `from_utf8` / `Malformed { at }` *(implemented)*
 66. **0066_arena** — `provide { std.mem.Arena }`, `std.slice.new`, block lifetimes *(implemented)*
-67. **0067_box** — `Box<T>`: `new`, `get`, `view`, `set`, `take` *(implemented)*
+67. **0067_box** — `Box<T>`: `new`, `get`, `view`, `set`, `take`, `into_inner`, linear values *(implemented)*
 68. **0068_recursive_types** — recursive enums through `Box` or `Vec` *(implemented)*
 
 ## Part 4 — Ownership, views, and linear types
@@ -129,7 +129,7 @@ Companion reading: `blood guide`, `blood guide language`,
 102. **0102_stateful_layer** — layer constructor params and `let` steps *(implemented)*
 103. **0103_forwarding_layer** — `layer Service.Wrap: Service needs { Service } { ... .. }` *(implemented)*
 104. **0104_layer_stack** — several middleware layers in one `provide` and their order *(implemented)*
-105. **0105_bundles** — group layers in a `bundle` and `provide`/`needs` the bundle *(implemented)*
+105. **0105_bundles** — composite `layer` groups and `provide`/`needs` the group *(implemented)*
 106. **0106_host_needs** — narrow `std.sys.*` services and propagating `needs` through helpers *(implemented)*
 107. **0107_host_provide** — `provide { std.sys.Host }` and lazy capability cost *(implemented)*
 108. **0108_test_layers** — `Clock.Fixed`, `Stdio.Capture`, `MemFs` in tests *(implemented)*
@@ -155,13 +155,19 @@ Companion reading: `blood guide`, `blood guide language`,
 125. **0125_capstone_cli** — a tested CLI: args, files, failures, and effects *(implemented)*
 126. **0126_capstone_service** — a service-backed library with a linear resource *(implemented)*
 
+## Part 8 — Added in Blood 0.0.26–0.0.28
+
+127. **0127_non_empty_vec** — `NonEmptyVec`: `one`, `push`, `first`/`last`, non-emptying `pop` *(implemented)*
+128. **0128_option_cloned** — `Option<view T>.cloned()` into an owned `Option<T>` *(implemented)*
+129. **0129_service_defaults** — default parameter values on service operations *(implemented)*
+
 ## Exercise conventions
 
 - Directory name is `NNNN_name`; each holds one exercise `.blood` file in its
   own namespace.
 - One concept per exercise. Do not combine a type-system rule with an I/O
   task; put the combination in a capstone.
-- Start with a test that fails (or a compile error) so the task is visible.
+- Start compile-clean with tests that fail so the task is visible.
 - Explain the goal in the header comment, put hints on `// HINT:` lines.
 - End with `// I AM NOT DONE`; the runner requires it to be deleted even if
   tests pass.
