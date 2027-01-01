@@ -12,7 +12,7 @@ full 129-exercise curriculum, all implemented under `exercises/`.
 
 ## Prerequisites
 
-You need the `blood` compiler (0.0.28 or newer).
+You need the `blood` compiler (0.0.30 or newer).
 
 With Nix, this repository's flake provides it:
 
